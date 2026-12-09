@@ -58,6 +58,16 @@
                 "source": "/makura.html",
                 "destination": "/",
                 "type": 301
+            },
+            {
+                "source": "/next",
+                "destination": "/",
+                "type": 301
+            },
+            {
+                "source": "/next.html",
+                "destination": "/",
+                "type": 301
             }
         ],
         "headers": [

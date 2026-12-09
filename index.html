@@ -78,251 +78,237 @@
         if (location.hostname === 'procure.unbound3d.com' && location.pathname === '/') location.replace('/procure');
     </script>
     <!-- @include head -->
-    <script type="module" src="/src/main.js"></script>
-    <script type="module" src="/src/hero-slicer.js"></script>
+    <link rel="preload" as="image" type="image/avif" imagesrcset="/img/lynx-350-front-480.avif 480w, /img/lynx-350-front-768.avif 768w" imagesizes="(min-width: 900px) 440px, 70vw">
+    <script type="module" src="/src/next/main.js"></script>
 </head>
 
-<body class="home">
-    <!-- @include header -->
+<body class="nx">
+    <a class="nx-skip" href="#main">Skip to content</a>
+
+    <!-- ═══ Top bar with a print-progress line ═══ -->
+    <header class="nx-bar" data-nav>
+        <a href="/" class="nx-brand">
+            <img src="/brand/mark-dark.png" alt="" width="22" height="22">
+            <span>Unbound3D</span>
+        </a>
+        <p class="nx-layer" aria-hidden="true"><span data-layer-num>L01</span> <span data-layer-name>Assembly</span></p>
+        <nav class="nx-links" aria-label="Sections">
+            <a href="#inspect" data-section="inspect">Inspect</a>
+            <a href="#quote" data-section="quote">Quote</a>
+            <a href="#lynx" data-section="lynx">Lynx 350</a>
+            <a href="#fleet" data-section="fleet">Fleet</a>
+            <a href="#trust" data-section="trust">Credentials</a>
+        </nav>
+        <a href="https://hanzof.com" class="nx-btn nx-btn--accent" rel="noopener">Get a quote</a>
+        <button class="nx-menu" type="button" aria-expanded="false" aria-controls="nx-sheet" data-menu>
+            <span class="visually-hidden">Menu</span><span class="nx-menu-bars" aria-hidden="true"></span>
+        </button>
+        <div class="nx-sheet" id="nx-sheet" data-sheet>
+            <a href="#inspect">Inspect</a>
+            <a href="#quote">Quote</a>
+            <a href="#lynx">Lynx 350</a>
+            <a href="#fleet">Fleet</a>
+            <a href="#trust">Credentials</a>
+            <a href="#upload">Your part</a>
+            <a href="/hanzof">Manufacturing</a>
+            <a href="/about">About</a>
+            <a href="/contact">Contact</a>
+        </div>
+        <i class="nx-progress" data-progress aria-hidden="true"></i>
+    </header>
 
     <main id="main">
-        <!-- ═══ Hero ═══ -->
-        <section class="hero" data-hero>
-            <div class="container hero-grid">
-                <div class="hero-copy">
-                    <h1>Manufacturing made right.</h1>
-                    <p class="lead">Engineering-led manufacturing of high-performance parts for hardware R&amp;D teams —
-                        drones, defence, robotics, EV.</p>
-                    <div class="btn-row hero-ctas">
-                        <a href="https://hanzof.com" class="btn btn-primary btn-lg" rel="noopener">Get a quote</a>
-                        <a href="https://wa.me/917558150570" class="btn btn-secondary btn-lg" rel="noopener"><svg class="icon" aria-hidden="true"><use href="#i-whatsapp"/></svg> Talk to an engineer</a>
+        <!-- L01 · Assembly -->
+        <section class="nx-pin nx-scene nx-light nx-hero" id="top" data-scene="hero" data-layer="L01 Assembly" style="--len: 180vh">
+            <div class="nx-sticky">
+                <div class="nx-hero-copy">
+                    <p class="nx-mono">Unbound3D Industries · Bengaluru</p>
+                    <h1 class="nx-display">Manufacturing<br>made right.</h1>
+                    <p class="nx-sub">Engineering-led manufacturing of high-performance parts for drone, defence, robotics and EV teams.</p>
+                    <div class="nx-actions">
+                        <a href="https://hanzof.com" class="nx-btn nx-btn--accent nx-btn--lg" rel="noopener">Get a quote</a>
+                        <a href="https://wa.me/917558150570" class="nx-btn nx-btn--ghost nx-btn--lg" rel="noopener">Talk to an engineer</a>
                     </div>
                 </div>
-
-                <div class="hero-stage" data-slicer>
-                    <canvas class="slicer-canvas" tabindex="0" role="img" aria-label="Interactive 3D preview of a part being printed layer by layer. Use the arrow keys to rotate."></canvas>
-                    <div class="slicer-controls" role="group" aria-label="Choose a shape to print">
-                        <button type="button" class="slicer-chip" data-shape="gear" aria-pressed="true">Gear</button>
-                        <button type="button" class="slicer-chip" data-shape="vase" aria-pressed="false">Vase</button>
-                        <button type="button" class="slicer-chip" data-shape="hex" aria-pressed="false">Hex</button>
-                    </div>
-                    <p class="slicer-hint">Drag to rotate · tap a shape to print it</p>
+                <div class="nx-hero-stage">
+                    <canvas class="nx-canvas nx-hero-canvas" aria-hidden="true"></canvas>
+                    <p class="nx-mono nx-hero-state" aria-hidden="true"><b data-hero-step>01</b>/03 <span data-hero-label>Exploded view</span></p>
                 </div>
             </div>
         </section>
 
-        <!-- ═══ Credentials ═══ -->
-        <section class="trust-strip" aria-label="Credentials" data-reveal="fade">
-            <div class="container">
-                <ul class="trust-list">
-                    <li><svg class="icon" aria-hidden="true"><use href="#i-shield"/></svg> ISO 9001:2015 certified</li>
-                    <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg> GeM-registered defence supplier</li>
-                    <li><svg class="icon" aria-hidden="true"><use href="#i-cube"/></svg> Delivered to the Indian Army</li>
-                    <li><svg class="icon" aria-hidden="true"><use href="#i-pin"/></svg> Bengaluru, India</li>
-                </ul>
+        <!-- L02 · Inspect -->
+        <section class="nx-scene nx-dark nx-inspect" id="inspect" data-scene="inspect" data-layer="L02 Inspect">
+            <div class="nx-wrap nx-inspect-head">
+                <p class="nx-mono nx-tag">L02 — Inspect</p>
+                <h2 class="nx-display nx-display--md">Engineered before it’s made.</h2>
+                <p class="nx-sub">An engineer reviews every design for manufacturability before it reaches a machine. Drag the scan line to look inside.</p>
+            </div>
+            <div class="nx-inspect-stage">
+                <canvas class="nx-canvas nx-inspect-canvas" role="img" aria-label="An illustrative part: wireframe above a horizontal scan line, solid below it. Drag the line up or down."></canvas>
+                <div class="nx-scan-label nx-mono" data-scan-label aria-hidden="true">Z <b data-scan-z>0.0</b> mm</div>
+            </div>
+            <div class="nx-wrap">
+                <div class="nx-tabs" role="tablist" aria-label="Example parts">
+                    <button role="tab" aria-selected="true" data-part="drone"><i></i><span class="nx-mono">01</span> Drone frame</button>
+                    <button role="tab" aria-selected="false" data-part="defence"><i></i><span class="nx-mono">02</span> Defence bracket</button>
+                    <button role="tab" aria-selected="false" data-part="robotics"><i></i><span class="nx-mono">03</span> Robot arm link</button>
+                    <button role="tab" aria-selected="false" data-part="ev"><i></i><span class="nx-mono">04</span> EV cell tray</button>
+                </div>
+                <p class="nx-note">Illustrative parts.</p>
             </div>
         </section>
 
-        <!-- ═══ What we do ═══ -->
-        <section class="section section--surface" aria-labelledby="do-title">
-            <div class="container">
-                <div class="section-head">
-                    <h2 id="do-title" data-reveal>Everything you need to make hardware.</h2>
-                </div>
-                <div class="tiles" data-reveal-group>
-                    <article class="tile tile--wide" data-reveal>
-                        <span class="eyebrow">Manufacturing</span>
-                        <h3>3D printing, CNC and composites.</h3>
-                        <p class="tile-sub">Functional parts in high-performance polymers, from prototype to production.</p>
-                        <ul class="tile-procs" aria-label="Processes">
-                            <li><span class="tile-proc-icon"><svg class="icon" aria-hidden="true"><use href="#i-layers"/></svg></span>3D printing</li>
-                            <li><span class="tile-proc-icon"><svg class="icon" aria-hidden="true"><use href="#i-mill"/></svg></span>CNC machining</li>
-                            <li><span class="tile-proc-icon"><svg class="icon" aria-hidden="true"><use href="#i-weave"/></svg></span>Composites</li>
-                        </ul>
-                        <ul class="tag-list" aria-label="Materials">
-                            <li class="tag">PA-CF</li>
-                            <li class="tag">PPS-CF</li>
-                            <li class="tag">ASA</li>
-                        </ul>
-                        <div class="link-row">
-                            <a href="/hanzof" class="text-link">Learn more<span class="visually-hidden"> about manufacturing</span></a>
-                            <a href="https://hanzof.com" class="text-link" rel="noopener">Get a quote</a>
-                        </div>
-                    </article>
-                    <article class="tile" data-reveal>
-                        <span class="eyebrow">Hanzof</span>
-                        <h3>A quote in 6 business hours.</h3>
-                        <p class="tile-sub">Upload your CAD. An engineer reviews it before you get a price.</p>
-                        <div class="link-row">
-                            <a href="https://hanzof.com" class="text-link" rel="noopener">Upload CAD</a>
-                        </div>
-                        <span class="tile-icon"><svg class="icon" aria-hidden="true"><use href="#i-upload"/></svg></span>
-                    </article>
-                    <article class="tile" data-reveal>
-                        <span class="eyebrow">Procurement</span>
-                        <h3>One partner for sourcing.</h3>
-                        <p class="tile-sub">We source, check quality and deliver, so you deal with one accountable team.</p>
-                        <div class="link-row">
-                            <a href="/procure" class="text-link">Learn more<span class="visually-hidden"> about procurement</span></a>
-                        </div>
-                        <span class="tile-icon"><svg class="icon" aria-hidden="true"><use href="#i-stack"/></svg></span>
-                    </article>
-                </div>
-            </div>
-        </section>
-
-        <!-- ═══ How it works ═══ -->
-        <section class="section section--surface" aria-labelledby="how-title">
-            <div class="container">
-                <div class="section-head">
-                    <h2 id="how-title" data-reveal>From CAD to production.</h2>
-                </div>
-                <div class="process" data-process>
-                    <svg class="process-line" aria-hidden="true">
-                        <line class="process-line-h" x1="0" y1="1" x2="100%" y2="1" pathLength="1"/>
-                        <line class="process-line-v" x1="1" y1="0" x2="1" y2="100%" pathLength="1"/>
-                    </svg>
-                    <ol class="process-steps">
-                        <li class="process-step">
-                            <span class="step-num">1</span>
-                            <h3>Review</h3>
-                            <p>Upload on Hanzof. An engineer checks manufacturability and quotes within 6 business hours.</p>
-                        </li>
-                        <li class="process-step">
-                            <span class="step-num">2</span>
-                            <h3>Prototype</h3>
-                            <p>Prototypes in end-use materials to test form, fit and function.</p>
-                        </li>
-                        <li class="process-step">
-                            <span class="step-num">3</span>
-                            <h3>Production</h3>
-                            <p>Repeatable production runs and inspected parts, delivered.</p>
-                        </li>
+        <!-- L03 · Quote -->
+        <section class="nx-pin nx-scene nx-light nx-quote" id="quote" data-scene="speed" data-layer="L03 Quote" style="--len: 190vh">
+            <div class="nx-sticky">
+                <div class="nx-wrap nx-quote-inner">
+                    <p class="nx-mono nx-tag">L03 — Quote</p>
+                    <h2 class="nx-display nx-display--md nx-reveal-words" data-words>Send the CAD.<br>Get a reviewed quote in hours.</h2>
+                    <div class="nx-clock" aria-hidden="true"><span data-clock>09:00</span><small class="nx-mono">IST</small></div>
+                    <ol class="nx-timeline" aria-label="From upload to quote">
+                        <li data-step="0"><span class="nx-mono">01</span><b>Upload</b><span>CAD on Hanzof</span></li>
+                        <li data-step="1"><span class="nx-mono">02</span><b>Review</b><span>An engineer checks manufacturability</span></li>
+                        <li data-step="2"><span class="nx-mono">03</span><b>Quote</b><span>Within 6 business hours</span></li>
                     </ol>
                 </div>
             </div>
         </section>
 
-        <!-- ═══ Lynx 350 (pinned showpiece on desktop) ═══ -->
-        <section class="lynx-show theme-dark" data-lynx-show aria-labelledby="lynx-title">
-            <div class="lynx-show-sticky">
-                <div class="container lynx-show-grid">
-                    <div class="lynx-show-copy">
-                        <span class="eyebrow">Lynx 350</span>
-                        <h2 id="lynx-title" data-reveal>We build our own industrial printers.</h2>
-                        <p class="lead">Designed and built in-house for engineering thermoplastics.</p>
-                        <div class="link-row">
-                            <a href="/lynx350" class="text-link">Learn more<span class="visually-hidden"> about the Lynx 350</span></a>
-                            <a href="/contact?interest=lynx350" class="text-link">Request a quote</a>
-                        </div>
-                    </div>
-                    <div class="lynx-show-stage">
+        <!-- L04 · Lynx 350 -->
+        <section class="nx-pin nx-scene nx-navy nx-lynx" id="lynx" data-scene="lynx" data-layer="L04 Lynx 350" style="--len: 230vh">
+            <div class="nx-sticky">
+                <div class="nx-wrap nx-lynx-head">
+                    <p class="nx-mono nx-tag">L04 — Lynx 350</p>
+                    <h2 class="nx-display nx-display--md">Our own printer, built for engineering plastics.</h2>
+                </div>
+                <div class="nx-lynx-stage" data-lynx-stage>
+                    <figure class="nx-lynx-photo">
                         <picture>
-                            <source type="image/avif" srcset="/img/lynx-350-480.avif 480w, /img/lynx-350-492.avif 492w" sizes="(min-width: 1024px) 380px, 420px">
-                            <source type="image/webp" srcset="/img/lynx-350-480.webp 480w, /img/lynx-350-492.webp 492w" sizes="(min-width: 1024px) 380px, 420px">
-                            <img src="/img/lynx-350-492.png" srcset="/img/lynx-350-480.png 480w, /img/lynx-350-492.png 492w" sizes="(min-width: 1024px) 380px, 420px" alt="Lynx 350 industrial 3D printer" width="492" height="580" loading="lazy">
+                            <source type="image/avif" srcset="/img/lynx-350-front-480.avif 480w, /img/lynx-350-front-768.avif 768w" sizes="(min-width: 900px) 440px, 70vw">
+                            <source type="image/webp" srcset="/img/lynx-350-front-480.webp 480w, /img/lynx-350-front-768.webp 768w" sizes="(min-width: 900px) 440px, 70vw">
+                            <img src="/img/lynx-350-front-768.jpg" srcset="/img/lynx-350-front-480.jpg 480w, /img/lynx-350-front-768.jpg 768w" sizes="(min-width: 900px) 440px, 70vw" alt="Lynx 350 industrial 3D printer, front view, printing a black Y-shaped part" width="768" height="956" loading="lazy">
                         </picture>
-                        <ul class="lynx-callouts">
-                            <li class="callout callout--1" data-callout="0" data-anchor="0.74,0.275"><strong>650 mm/s</strong> · 40,000 mm/s² motion</li>
-                            <li class="callout callout--2" data-callout="1" data-anchor="0.485,0.285"><strong>450 °C</strong> hotend</li>
-                            <li class="callout callout--3" data-callout="2" data-anchor="0.66,0.6"><strong>80 °C</strong> active chamber</li>
+                        <span class="nx-pin-dot" style="--x: 49.7%; --y: 30.3%" data-dot="0">1</span>
+                        <span class="nx-pin-dot" style="--x: 73%; --y: 31%" data-dot="1">2</span>
+                        <span class="nx-pin-dot" style="--x: 70%; --y: 45%" data-dot="2">3</span>
+                        <span class="nx-pin-dot" style="--x: 61%; --y: 68%" data-dot="3">4</span>
+                    </figure>
+                    <ol class="nx-specs">
+                        <li data-spec="0" data-anchor="0.497,0.303" class="is-left"><span class="nx-mono">1</span><b>450 °C</b> nozzle</li>
+                        <li data-spec="1" data-anchor="0.73,0.31"><span class="nx-mono">2</span><b>650 mm/s</b> CoreXY motion</li>
+                        <li data-spec="2" data-anchor="0.70,0.45"><span class="nx-mono">3</span><b>80 °C</b> active chamber</li>
+                        <li data-spec="3" data-anchor="0.61,0.68" class="is-left"><span class="nx-mono">4</span><b>350 × 350 × 350 mm</b> build volume</li>
+                    </ol>
+                    <svg class="nx-leaders" aria-hidden="true"></svg>
+                </div>
+                <p class="nx-wrap nx-lynx-foot"><a href="/lynx350">Full Lynx 350 specifications →</a></p>
+            </div>
+        </section>
+
+        <!-- L05 · Fleet (film) -->
+        <section class="nx-scene nx-film-scene" id="fleet" data-scene="fleet" data-layer="L05 Fleet">
+            <div class="nx-wrap nx-fleet-head">
+                <p class="nx-mono nx-tag">L05 — Fleet</p>
+                <h2 class="nx-display nx-display--md">Printing while Bengaluru sleeps.</h2>
+                <p class="nx-sub">Long jobs run overnight on our in-house printers, so parts are ready sooner.</p>
+            </div>
+            <div class="nx-wrap">
+                <figure class="nx-film" data-film>
+                    <video muted loop playsinline preload="none" poster="/video/lynx-350-film-poster-1440.jpg"
+                        data-src-lg="/video/lynx-350-film-1440.mp4" data-src-sm="/video/lynx-350-film-960.mp4"
+                        data-poster-sm="/video/lynx-350-film-poster-960.jpg" width="1440" height="1080"
+                        aria-label="Film of the Lynx 350 printer: close-ups of the frame, print head and motion system under red light"></video>
+                    <figcaption class="nx-mono"><span>Lynx 350</span><span data-film-time>00:00</span></figcaption>
+                    <button type="button" class="nx-film-toggle nx-mono" data-film-toggle aria-pressed="false">Pause</button>
+                </figure>
+            </div>
+        </section>
+
+        <!-- L06 · Credentials -->
+        <section class="nx-pin nx-scene nx-light nx-trust" id="trust" data-scene="place" data-layer="L06 Credentials" style="--len: 170vh">
+            <div class="nx-sticky">
+                <div class="nx-wrap nx-trust-grid">
+                    <div>
+                        <p class="nx-mono nx-tag">L06 — Credentials</p>
+                        <h2 class="nx-display nx-display--md">Built in Bengaluru.<br>Trusted for defence.</h2>
+                        <ul class="nx-creds">
+                            <li data-cred="0"><span class="nx-mono">ISO</span> ISO 9001:2015 certified</li>
+                            <li data-cred="1"><span class="nx-mono">GeM</span> GeM-registered defence supplier</li>
+                            <li data-cred="2"><span class="nx-mono">IA</span> Delivered to the Indian Army</li>
                         </ul>
-                        <svg class="callout-leaders" aria-hidden="true"></svg>
+                    </div>
+                    <div class="nx-map">
+                        <svg viewBox="0 0 100 100" class="nx-map-svg" role="img" aria-label="Outline of India with Bengaluru marked">
+                            <path data-outline pathLength="1" />
+                            <g data-pin>
+                                <circle class="nx-map-ring" r="3.2" />
+                                <circle class="nx-map-dot" r="1.2" />
+                            </g>
+                        </svg>
+                        <p class="nx-mono nx-coords">12.97° N · 77.59° E — Bengaluru</p>
                     </div>
                 </div>
             </div>
         </section>
 
-        <!-- ═══ Case study ═══ -->
-        <section class="section" aria-labelledby="cases-title">
-            <div class="container">
-                <div class="section-head">
-                    <span class="eyebrow">Case study</span>
-                    <h2 id="cases-title" data-reveal>A robotics chassis, delivered early.</h2>
-                </div>
-                <article class="case case--feature" data-reveal>
-                    <dl class="case-meta">
-                        <div><dt>Industry</dt><dd>Robotics</dd></div>
-                        <div><dt>Process</dt><dd>5-axis CNC, anodising</dd></div>
-                        <div><dt>Lead time</dt><dd>2 weeks</dd></div>
+        <!-- L07 · Your part -->
+        <section class="nx-scene nx-dark nx-upload" id="upload" data-scene="upload" data-layer="L07 Your part">
+            <div class="nx-wrap nx-upload-grid">
+                <div>
+                    <p class="nx-mono nx-tag">L07 — Your part</p>
+                    <h2 class="nx-display nx-display--md" data-upload-title>Drop an STL.<br>Watch it print.</h2>
+                    <p class="nx-sub" data-upload-msg>Choose an STL or OBJ and see your part built layer by layer, right here in your browser. Nothing is uploaded.</p>
+                    <div class="nx-actions">
+                        <button type="button" class="nx-btn nx-btn--light nx-btn--lg" data-pick>Choose an STL or OBJ</button>
+                        <a href="https://hanzof.com" class="nx-btn nx-btn--accent nx-btn--lg" rel="noopener">Quote it on Hanzof</a>
+                    </div>
+                    <input type="file" accept=".stl,.obj,.step,.stp,.iges,.igs,.3mf" data-file class="visually-hidden">
+                    <dl class="nx-part-meta nx-mono" data-meta hidden>
+                        <div><dt>File</dt><dd data-meta-name></dd></div>
+                        <div><dt>Triangles</dt><dd data-meta-tris></dd></div>
+                        <div><dt>Layer</dt><dd data-meta-layer>0</dd></div>
                     </dl>
-                    <dl class="case-story">
-                        <div>
-                            <dt>Problem</dt>
-                            <dd>A robotics startup needed a lightweight, high-strength chassis designed for 5-axis CNC
-                                within 2 weeks.</dd>
-                        </div>
-                        <div>
-                            <dt>What we did</dt>
-                            <dd>Ran a DFM analysis, optimised the topology to cut weight by 15%, and managed CNC
-                                production and anodising.</dd>
-                        </div>
-                        <div>
-                            <dt>Result</dt>
-                            <dd>Fully inspected, ready-to-assemble chassis delivered 3 days ahead of schedule.</dd>
-                        </div>
-                    </dl>
-                </article>
-            </div>
-        </section>
-
-        <!-- ═══ Team ═══ -->
-        <section class="section section--surface" aria-labelledby="team-title">
-            <div class="container">
-                <div class="section-head">
-                    <h2 id="team-title" data-reveal>A team built around the problem.</h2>
-                    <p class="lead">Product, materials, manufacturing and commercial execution under one roof.</p>
                 </div>
-                <ul class="team-grid" data-reveal-group>
-                    <li class="person" data-reveal>
-                        <span class="person-initials" aria-hidden="true">CA</span>
-                        <h3>Cibhi Adhinath</h3>
-                        <p class="person-role">Co-Founder · Business &amp; Strategy</p>
-                        <p class="person-bio">5+ years in UAVs and defence-commercial partnerships. Secured the early industrial and defence engagements.</p>
-                    </li>
-                    <li class="person" data-reveal>
-                        <span class="person-initials" aria-hidden="true">JR</span>
-                        <h3>Jeeva Ramasamy</h3>
-                        <p class="person-role">Co-Founder · Product</p>
-                        <p class="person-bio">B.Tech Mechatronics–Robotics; 5+ years in additive manufacturing and UAV systems. Led development and validation of the Lynx platform.</p>
-                    </li>
-                    <li class="person" data-reveal>
-                        <span class="person-initials" aria-hidden="true">MS</span>
-                        <h3>Mahima Swetha</h3>
-                        <p class="person-role">R&amp;D Lead · Founding Team</p>
-                        <p class="person-bio">4+ years in design and manufacturing. Materials development, composite validation and thermal testing.</p>
-                    </li>
-                    <li class="person" data-reveal>
-                        <span class="person-initials" aria-hidden="true">VR</span>
-                        <h3>Vijay Raj</h3>
-                        <p class="person-role">Design Lead · Founding Team</p>
-                        <p class="person-bio">5+ years in design, 2+ in analysis. Led the mechanical architecture and production tooling.</p>
-                    </li>
-                    <li class="person" data-reveal>
-                        <span class="person-initials" aria-hidden="true">SM</span>
-                        <h3>Sahil Manhas</h3>
-                        <p class="person-role">Founder’s Office</p>
-                        <p class="person-bio">8+ years scaling operations for Fortune 500 and government clients. Owns production readiness, unit economics and early commercial traction.</p>
-                    </li>
-                </ul>
-                <p class="link-row" style="margin-top: var(--space-6);"><a href="/about" class="text-link">More about us</a></p>
-            </div>
-        </section>
-
-        <!-- ═══ Final CTA ═══ -->
-        <section class="cta-band">
-            <div class="container">
-                <h2 data-reveal>Have a part to make?</h2>
-                <p class="lead">Upload your CAD on Hanzof for an engineer-reviewed quote in 6 business hours.</p>
-                <div class="btn-row">
-                    <a href="https://hanzof.com" class="btn btn-primary btn-lg" rel="noopener">Get a quote</a>
-                    <a href="https://wa.me/917558150570" class="btn btn-secondary btn-lg" rel="noopener"><svg class="icon" aria-hidden="true"><use href="#i-whatsapp"/></svg> Talk to an engineer</a>
+                <div class="nx-viewer" data-drop>
+                    <canvas class="nx-canvas nx-gl" aria-label="3D preview of the part printing layer by layer" role="img"></canvas>
+                    <p class="nx-viewer-hint nx-mono" data-hint>Sample part · drop your file here</p>
                 </div>
             </div>
         </section>
     </main>
 
-    <!-- @include footer -->
+    <!-- ═══ Footer ═══ -->
+    <footer class="nx-footer nx-dark">
+        <div class="nx-wrap">
+            <div class="nx-footer-top">
+                <h2 class="nx-display nx-display--md">Ready when your design is.</h2>
+                <div class="nx-actions">
+                    <a href="https://hanzof.com" class="nx-btn nx-btn--accent nx-btn--lg" rel="noopener">Get a quote</a>
+                    <a href="https://wa.me/917558150570" class="nx-btn nx-btn--ghost nx-btn--lg" rel="noopener">WhatsApp an engineer</a>
+                </div>
+            </div>
+            <div class="nx-footer-grid">
+                <a href="/" class="nx-brand"><img src="/brand/mark-light.png" alt="" width="22" height="22" loading="lazy"><span>Unbound3D</span></a>
+                <div>
+                    <h3 class="nx-mono">Site</h3>
+                    <a href="/hanzof">Manufacturing</a><a href="/lynx350">Lynx 350</a><a href="/procure">Procurement</a><a href="/about">About</a><a href="/careers">Careers</a>
+                </div>
+                <div>
+                    <h3 class="nx-mono">Talk to us</h3>
+                    <a href="tel:+917558150570">+91 75581 50570</a><a href="mailto:info@unbound3d.com">info@unbound3d.com</a><a href="https://www.linkedin.com/company/unbound3d/" rel="noopener">LinkedIn</a>
+                </div>
+                <div>
+                    <h3 class="nx-mono">Company</h3>
+                    <p>Unbound3D Industries Pvt Ltd<br>No. 17, 2nd Floor, 7th Main Road, II Stage, Indiranagar, Bengaluru 560038<br>GSTIN 29AAECU0620P1Z1 · ISO 9001:2015 certified</p>
+                </div>
+            </div>
+            <div class="nx-footer-bottom nx-mono">
+                <span>© 2026 Unbound3D Industries Pvt Ltd</span>
+                <a href="#top">Back to top ↑</a>
+            </div>
+        </div>
+    </footer>
 </body>
 
 </html>
