@@ -192,7 +192,7 @@ export default function inspect(section, { reduced }) {
     // scan position: pointer (for 2.5 s) or a slow sweep
     let target
     if (aim !== null && now - lastPointer < 2500) target = Math.min(1, Math.max(0, (aim * h - view.top) / (view.bottom - view.top)))
-    else target = reduced ? 0.5 : 0.5 + 0.42 * Math.sin(now / 2200)
+    else target = 0.5 + (reduced ? 0.3 : 0.42) * Math.sin(now / (reduced ? 4400 : 2200))
     scan += (target - scan) * 0.14
     const y = view.top + scan * (view.bottom - view.top)
 

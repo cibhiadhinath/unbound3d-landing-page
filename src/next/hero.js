@@ -1,5 +1,5 @@
 // Hero: a drivetrain assembly drawn as slices. It starts exploded along its shaft and comes
-// together as you scroll; the pointer tilts it slightly. Reduced motion: assembled, still.
+// together as you scroll; the pointer tilts it slightly. Reduced motion: still assembles on scroll, no idle sway.
 import { makePart, render, camera, fitCanvas, gearR, lobeR, smoothstep } from './rings.js'
 
 const BLUE_FILL = '#dfe7ff'
@@ -33,7 +33,7 @@ export default function hero(section, { reduced }) {
   const shaft = makePart({ axis: 'x', pos: 0, length: 2.3, radius: 0.055, slices: 34, points: 20, style: { fill: '#e9e9e6', stroke: 'rgba(17,17,19,0.22)', lineWidth: 0.6 } })
 
   let frameCount = 0
-  let explode = reduced ? 0 : 1
+  let explode = 1
   let target = explode
   let tiltX = 0, tiltY = 0, aimX = 0, aimY = 0
 
@@ -76,16 +76,14 @@ export default function hero(section, { reduced }) {
     progress(p) {
       target = 1 - smoothstep(0.08, 0.78, p)
       setLabel(p)
-      if (reduced) { explode = 0; draw(0) }
     },
     frame(now) {
-      if (reduced) return
       const moving = Math.abs(target - explode) > 0.001 || Math.abs(aimX - tiltX) > 0.002 || Math.abs(aimY - tiltY) > 0.002
       explode += (target - explode) * 0.12
       tiltX += (aimX - tiltX) * 0.06
       tiltY += (aimY - tiltY) * 0.06
       // while settled, the slow idle sway only needs ~30 fps
-      if (moving || (frameCount++ & 1) === 0) draw(now)
+      if (moving || (!reduced && (frameCount++ & 1) === 0)) draw(now)
     },
     resize() { resize(); draw(performance.now()) },
   }

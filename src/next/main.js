@@ -12,6 +12,8 @@ import upload from './upload.js'
 const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches
 const factories = { hero, inspect, speed, lynx, fleet, place, upload }
 
+// Reduced motion = calm mode: scroll-driven scenes still respond to the visitor's own scrolling
+// (they control the pace); only motion that runs by itself (sway, spin, auto-advance) is dropped.
 // Each scene module: (section, { reduced }) → { progress?(p), frame?(t, dt), resize?() }
 const scenes = [...document.querySelectorAll('[data-scene]')].map((el) => {
   const api = factories[el.dataset.scene]?.(el, { reduced }) || {}
@@ -29,7 +31,7 @@ let ticking = false
 const onScroll = () => {
   ticking = false
   for (const s of scenes) {
-    if (s.visible && s.api.progress) s.api.progress(reduced ? 1 : s.pinned ? progressOf(s.el) : 1)
+    if (s.visible && s.api.progress) s.api.progress(s.pinned ? progressOf(s.el) : 1)
   }
   updateBar()
 }
@@ -40,7 +42,7 @@ const io = new IntersectionObserver((entries) => {
   for (const e of entries) {
     const s = scenes.find((x) => x.el === e.target)
     s.visible = e.isIntersecting
-    if (s.visible) { s.api.progress?.(reduced ? 1 : s.pinned ? progressOf(s.el) : 1); kick() }
+    if (s.visible) { s.api.progress?.(s.pinned ? progressOf(s.el) : 1); kick() }
   }
 }, { rootMargin: '10% 0px' })
 scenes.forEach((s) => io.observe(s.el))

@@ -135,8 +135,8 @@ export default function upload(section, { reduced }) {
     gl.bindBuffer(gl.ARRAY_BUFFER, bufNor); gl.bufferData(gl.ARRAY_BUFFER, m.nor, gl.STATIC_DRAW)
     mesh.count = m.pos.length / 3
     mesh.layers = Math.max(20, Math.min(400, Math.round(m.heightMM / 0.2)))
-    cut = reduced ? 1 : 0
-    printing = !reduced
+    cut = 0
+    printing = true
     if (name) {
       meta.hidden = false
       metaName.textContent = name

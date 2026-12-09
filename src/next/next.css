@@ -455,15 +455,9 @@ button { font: inherit; color: inherit; }
   .nx-footer-grid { grid-template-columns: 1.2fr 1fr 1fr 1.6fr; }
 }
 
-/* ---------- Reduced motion: no pinning, final states ---------- */
+/* ---------- Reduced motion: calm mode (scroll-driven scenes stay; looping effects stop) ---------- */
 @media (prefers-reduced-motion: reduce) {
-  .nx-pin { height: auto; }
-  .nx-sticky { position: relative; min-height: 100svh; height: auto; }
-  .nx-reveal-words .w { color: inherit; }
-  .nx-specs li, .nx-pin-dot, .nx-creds li { opacity: 1; transform: none; }
-  .nx-map-svg path { stroke-dashoffset: 0; }
   .nx-map-ring { animation: none; }
-  *, *::before, *::after { transition-duration: 0.01ms !important; }
 }
 
 /* Phones/tablets: compact Lynx scene so headline, photo and all four specs fit one screen */

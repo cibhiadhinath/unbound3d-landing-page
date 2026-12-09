@@ -1,13 +1,13 @@
 // Fleet film: a muted, looping product film of the Lynx 350. It loads only when the section is
 // near, plays while it's on screen and pauses when it isn't; phones get the 960 px encode.
-// A Pause/Play control is always available. Reduced motion: no autoplay, poster until Play.
+// A Pause/Play control is always available. It plays for everyone (the Pause control covers reduced-motion visitors).
 export default function fleet(section, { reduced }) {
   const video = section.querySelector('video')
   const toggle = section.querySelector('[data-film-toggle]')
   const time = section.querySelector('[data-film-time]')
   const small = window.matchMedia('(max-width: 899px)').matches
   let loaded = false
-  let userPaused = reduced
+  let userPaused = false
   let onScreen = false
 
   if (small) video.poster = video.dataset.posterSm

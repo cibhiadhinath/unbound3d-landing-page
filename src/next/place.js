@@ -35,8 +35,8 @@ export default function place(section, { reduced }) {
 
   return {
     progress(p) {
-      path.style.strokeDashoffset = reduced ? 0 : String(1 - Math.min(1, p / 0.55))
-      creds.forEach((c, i) => c.classList.toggle('is-on', reduced || p > 0.2 + i * 0.18))
+      path.style.strokeDashoffset = String(1 - Math.min(1, p / 0.55))
+      creds.forEach((c, i) => c.classList.toggle('is-on', p > 0.2 + i * 0.18))
     },
   }
 }

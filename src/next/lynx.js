@@ -33,7 +33,7 @@ export default function lynx(section, { reduced }) {
   return {
     progress(p) {
       specs.forEach((li, i) => {
-        const on = reduced || p > 0.12 + i * 0.17
+        const on = p > 0.12 + i * 0.17
         li.classList.toggle('is-on', on)
         dots[i].classList.toggle('is-on', on)
         lines[i].classList.toggle('is-on', on)
