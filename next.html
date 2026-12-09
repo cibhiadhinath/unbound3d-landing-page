@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <title>Unbound3D — Manufacturing made right (preview)</title>
+    <meta name="description" content="Engineering-led manufacturing of high-performance parts for hardware R&amp;D teams — drones, defence, robotics, EV.">
+    <!-- Preview page: kept out of search results until it replaces the homepage -->
+    <meta name="robots" content="noindex, nofollow">
+    <!-- @include head -->
+    <link rel="preload" href="/fonts/instrument-serif-latin.woff2" as="font" type="font/woff2" crossorigin>
+    <script type="module" src="/src/next/main.js"></script>
+</head>
+
+<body class="nx">
+    <a class="nx-skip" href="#main">Skip to content</a>
+
+    <!-- ═══ Floating pill nav ═══ -->
+    <header class="nx-nav" data-nav>
+        <a href="/next" class="nx-brand">
+            <img src="/brand/mark-dark.png" alt="" width="22" height="22">
+            <span>Unbound3D</span>
+        </a>
+        <nav class="nx-links" aria-label="Sections">
+            <a href="#parts" data-section="parts">Parts</a>
+            <a href="#speed" data-section="speed">Speed</a>
+            <a href="#lynx" data-section="lynx">Lynx 350</a>
+            <a href="#factory" data-section="factory">Factory</a>
+            <a href="#india" data-section="india">India</a>
+        </nav>
+        <div class="nx-nav-end">
+            <a href="/contact" class="nx-nav-quiet">Contact</a>
+            <a href="https://hanzof.com" class="nx-btn nx-btn--dark" rel="noopener">Get a quote <i class="nx-dot" aria-hidden="true"></i></a>
+            <button class="nx-menu" type="button" aria-expanded="false" aria-controls="nx-sheet" data-menu>
+                <span class="visually-hidden">Menu</span><span class="nx-menu-bars" aria-hidden="true"></span>
+            </button>
+        </div>
+        <div class="nx-sheet" id="nx-sheet" data-sheet>
+            <a href="#parts">Parts</a>
+            <a href="#speed">Speed</a>
+            <a href="#lynx">Lynx 350</a>
+            <a href="#factory">Factory</a>
+            <a href="#india">India</a>
+            <a href="/contact">Contact</a>
+        </div>
+    </header>
+
+    <main id="main">
+        <!-- ═══ 1 · Hero: exploded assembly comes together as you scroll ═══ -->
+        <section class="nx-pin nx-scene nx-light nx-hero" id="top" data-scene="hero" style="--len: 180vh">
+            <div class="nx-sticky">
+                <div class="nx-hero-copy">
+                    <h1 class="nx-display">Manufacturing<br>made right.</h1>
+                </div>
+                <canvas class="nx-canvas nx-hero-canvas" aria-hidden="true"></canvas>
+                <div class="nx-hero-foot">
+                    <p>Engineering-led manufacturing for hardware R&amp;D teams.</p>
+                    <p class="nx-counter" aria-hidden="true"><b data-hero-step>01</b> / 03 · <span data-hero-label>Exploded view</span></p>
+                </div>
+                <p class="nx-scroll-hint" aria-hidden="true">Scroll to assemble</p>
+            </div>
+        </section>
+
+        <!-- ═══ 2 · X-ray parts (dark) ═══ -->
+        <section class="nx-scene nx-dark nx-xray" id="parts" data-scene="xray">
+            <div class="nx-xray-inner">
+                <h2 class="nx-display nx-center">Big ideas get held up by small parts.<br><em>Not with us.</em></h2>
+                <div class="nx-xray-stage">
+                    <canvas class="nx-canvas nx-xray-canvas" role="img" aria-label="Wireframe of a part; move over it to see the solid part inside an x-ray lens."></canvas>
+                    <div class="nx-lens-tag" data-lens-tag aria-hidden="true"><small>X-ray · <span data-lens-hint>hover</span></small><b data-lens-part>Arm</b></div>
+                </div>
+                <div class="nx-tabs" role="tablist" aria-label="Industries">
+                    <button role="tab" aria-selected="true" data-xray="drone"><i></i><span>01</span> Drones</button>
+                    <button role="tab" aria-selected="false" data-xray="defence"><i></i><span>02</span> Defence</button>
+                    <button role="tab" aria-selected="false" data-xray="robotics"><i></i><span>03</span> Robotics</button>
+                    <button role="tab" aria-selected="false" data-xray="ev"><i></i><span>04</span> EV</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- ═══ 3 · Speed: a day from upload to quote ═══ -->
+        <section class="nx-pin nx-scene nx-light nx-speed" id="speed" data-scene="speed" style="--len: 200vh">
+            <div class="nx-sticky">
+                <h2 class="nx-display nx-center nx-reveal-words" data-words>Upload in the morning.<br>Quote by the afternoon.</h2>
+                <div class="nx-clock" aria-hidden="true"><span data-clock>09:00</span><small>IST</small></div>
+                <ol class="nx-timeline" aria-label="From upload to quote">
+                    <li data-step="0"><b>09:00</b><span>Upload your CAD on Hanzof</span></li>
+                    <li data-step="1"><b>Review</b><span>An engineer checks manufacturability</span></li>
+                    <li data-step="2"><b>Quote</b><span>Within 6 business hours</span></li>
+                </ol>
+                <div class="nx-track" aria-hidden="true"><i data-track></i></div>
+            </div>
+        </section>
+
+        <!-- ═══ 4 · Lynx 350: zoom into the hotend ═══ -->
+        <section class="nx-pin nx-scene nx-light nx-lynx" id="lynx" data-scene="lynx" style="--len: 220vh">
+            <div class="nx-sticky">
+                <h2 class="nx-display nx-center" data-lynx-title>Precision in every layer.</h2>
+                <div class="nx-lynx-stage">
+                    <div class="nx-lynx-crop">
+                        <div class="nx-lynx-zoom" data-lynx-zoom>
+                            <picture>
+                                <source type="image/avif" srcset="/img/lynx-350-480.avif 480w, /img/lynx-350-492.avif 492w" sizes="420px">
+                                <source type="image/webp" srcset="/img/lynx-350-480.webp 480w, /img/lynx-350-492.webp 492w" sizes="420px">
+                                <img src="/img/lynx-350-492.png" alt="Lynx 350 industrial 3D printer" width="492" height="580" loading="lazy">
+                            </picture>
+                        </div>
+                    </div>
+                    <ul class="nx-lynx-notes">
+                        <li data-note="0"><b>450 °C</b> nozzle</li>
+                        <li data-note="1"><b>Eddy-current</b> scanning probe</li>
+                        <li data-note="2"><b>80 °C</b> active chamber</li>
+                    </ul>
+                </div>
+                <p class="nx-lynx-foot">Lynx 350 — designed and built in-house. <a href="/lynx350">Explore it ›</a></p>
+            </div>
+        </section>
+
+        <!-- ═══ 5 · Lights off (dark) ═══ -->
+        <section class="nx-pin nx-scene nx-dark nx-factory" id="factory" data-scene="factory" style="--len: 220vh">
+            <div class="nx-sticky">
+                <canvas class="nx-canvas nx-factory-canvas" aria-hidden="true"></canvas>
+                <div class="nx-factory-cards">
+                    <div class="nx-card">
+                        <h2 class="nx-display nx-display--sm">Lights off.<br>Printers on.</h2>
+                        <p>Long prints run through the night, so your part is ready sooner.</p>
+                    </div>
+                    <div class="nx-card nx-card--time" aria-hidden="true">
+                        <small>Local time · Bengaluru</small>
+                        <b data-night-clock>19:00</b>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ═══ 6 · India dot map ═══ -->
+        <section class="nx-pin nx-scene nx-light nx-india" id="india" data-scene="india" style="--len: 180vh">
+            <div class="nx-sticky">
+                <h2 class="nx-display nx-center">A factory in Bengaluru.</h2>
+                <canvas class="nx-canvas nx-map-canvas" role="img" aria-label="Dot map of India with Bengaluru highlighted."></canvas>
+                <div class="nx-pills">
+                    <span class="nx-pill"><i class="nx-dot"></i> Bengaluru, India</span>
+                    <span class="nx-pill" data-pill-late><i class="nx-dot"></i> Delivered to the Indian Army</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- ═══ 7 · Drop your CAD (dark) ═══ -->
+        <section class="nx-scene nx-dark nx-drop" id="upload" data-scene="drop">
+            <h2 class="nx-display nx-center" data-drop-title>You design it.</h2>
+            <label class="nx-dropzone" data-dropzone>
+                <canvas class="nx-canvas nx-drop-canvas" aria-hidden="true"></canvas>
+                <span class="nx-corner nx-corner--tl"></span><span class="nx-corner nx-corner--tr"></span>
+                <span class="nx-corner nx-corner--bl"></span><span class="nx-corner nx-corner--br"></span>
+                <input type="file" accept=".step,.stp,.stl,.iges,.igs,.obj,.3mf" data-file class="visually-hidden">
+                <span class="nx-drop-file" data-file-name><i class="nx-dot"></i> your-part.step</span>
+            </label>
+            <div class="nx-drop-actions">
+                <button type="button" class="nx-btn nx-btn--light" data-pick>Drop or choose a CAD file</button>
+                <a href="https://hanzof.com" class="nx-btn nx-btn--blue" rel="noopener" data-quote hidden>Get your quote on Hanzof <i class="nx-dot" aria-hidden="true"></i></a>
+            </div>
+            <p class="nx-drop-note">This preview runs in your browser; your file isn't uploaded. Upload it on Hanzof for an engineer-reviewed quote.</p>
+        </section>
+    </main>
+
+    <!-- ═══ Footer ═══ -->
+    <footer class="nx-footer nx-dark">
+        <div class="nx-footer-top">
+            <h2 class="nx-display">Build anything.</h2>
+            <p>From your first prototype to production.</p>
+            <div class="nx-footer-cta">
+                <a href="https://hanzof.com" rel="noopener">Get a quote <i class="nx-dot"></i></a>
+                <a href="https://wa.me/917558150570" rel="noopener">WhatsApp an engineer</a>
+            </div>
+        </div>
+        <div class="nx-footer-grid">
+            <a href="/next" class="nx-brand nx-brand--light"><img src="/brand/mark-light.png" alt="" width="22" height="22" loading="lazy"><span>Unbound3D</span></a>
+            <div>
+                <h3>Site</h3>
+                <a href="/hanzof">Manufacturing</a><a href="/lynx350">Lynx 350</a><a href="/procure">Procurement</a><a href="/about">About</a><a href="/careers">Careers</a>
+            </div>
+            <div>
+                <h3>Talk to us</h3>
+                <a href="tel:+917558150570">+91 75581 50570</a><a href="mailto:info@unbound3d.com">info@unbound3d.com</a><a href="https://www.linkedin.com/company/unbound3d/" rel="noopener">LinkedIn</a>
+            </div>
+            <div>
+                <h3>Company</h3>
+                <p>Unbound3D Industries Pvt Ltd<br>No. 17, 2nd Floor, 7th Main Road, II Stage, Indiranagar, Bengaluru 560038<br>GSTIN 29AAECU0620P1Z1 · ISO 9001:2015 certified</p>
+            </div>
+        </div>
+        <div class="nx-footer-bottom">
+            <span>© 2026 Unbound3D Industries Pvt Ltd</span>
+            <a href="#top">Back to top ↑</a>
+        </div>
+    </footer>
+</body>
+
+</html>

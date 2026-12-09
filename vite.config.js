@@ -2,7 +2,7 @@ import { resolve, basename } from 'path'
 import { readFileSync, existsSync } from 'fs'
 import { defineConfig } from 'vite'
 
-const pages = ['index', 'hanzof', 'lynx350', 'about', 'contact', 'careers', 'procure']
+const pages = ['index', 'hanzof', 'lynx350', 'about', 'contact', 'careers', 'procure', 'next']
 
 // Which nav item is current for each page (matches data-nav in partials/header.html)
 const navSection = { hanzof: 'manufacturing', procure: 'manufacturing', lynx350: 'lynx', about: 'about', careers: 'about', contact: 'contact' }

@@ -8,6 +8,7 @@ const fail = (f, msg) => { problems++; console.log(`✗ ${f}: ${msg}`) }
 
 for (const f of files) {
   const html = readFileSync(`dist/${f}`, 'utf8')
+  if (/<meta name="robots" content="noindex/.test(html)) { console.log(`  ${f}: noindex preview, skipped`); continue }
   const get = (re) => (html.match(re) || [])[1]
   const title = get(/<title>([^<]*)<\/title>/)
   const desc = get(/<meta name="description" content="([^"]*)"/)
