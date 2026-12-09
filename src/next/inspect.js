@@ -1,5 +1,6 @@
-// X-ray: illustrative parts drawn as isometric extrusions. Wireframe everywhere; inside a lens
-// that follows the pointer (or drifts on its own) the solid, shaded part shows through.
+// Inspect: illustrative parts drawn as isometric extrusions. A horizontal scan line splits the
+// view: wireframe above it, the solid shaded part below. Drag (or hover) to move the line;
+// otherwise it sweeps slowly. Tabs switch parts and auto-advance until one is picked.
 import { fitCanvas } from './rings.js'
 
 const TAU = Math.PI * 2
@@ -25,7 +26,8 @@ const piece = (outline, z0, h, opts = {}) => ({ outline, z0, h, holes: opts.hole
 
 const PARTS = {
   drone: {
-    name: 'Arm and motor mount',
+    name: 'Drone frame',
+    height: 21,
     pieces: (() => {
       const ps = [piece(rect(0, 0, 74, 74, 0, 10), 0, 4, { holes: [[22, 22, 2.6], [-22, 22, 2.6], [22, -22, 2.6], [-22, -22, 2.6], [0, 0, 9]] })]
       for (let k = 0; k < 4; k++) {
@@ -41,7 +43,8 @@ const PARTS = {
     })(),
   },
   defence: {
-    name: 'Mounting bracket',
+    name: 'Defence bracket',
+    height: 88,
     pieces: [
       piece(rect(0, 0, 150, 84, 0, 6), 0, 10, { holes: [[55, 28, 5.5], [55, -28, 5.5], [10, 28, 5.5], [10, -28, 5.5]] }),
       piece(rect(-66, 0, 18, 84, 0, 2), 10, 78),
@@ -50,7 +53,8 @@ const PARTS = {
     ],
   },
   robotics: {
-    name: 'Arm link',
+    name: 'Robot arm link',
+    height: 32,
     pieces: [
       piece(rect(0, 0, 100, 38, 0, 4), 0, 20, { holes: [[0, 0, 8]] }),
       piece(circle(-70, 0, 30), 0, 20, { holes: [[-70, 0, 12]] }),
@@ -60,7 +64,8 @@ const PARTS = {
     ],
   },
   ev: {
-    name: 'Battery cell tray',
+    name: 'EV cell tray',
+    height: 22.5,
     pieces: (() => {
       const holes = []
       for (let i = 0; i < 6; i++) for (let j = 0; j < 4; j++) holes.push([-62.5 + i * 25, -37.5 + j * 25, 9])
@@ -75,44 +80,40 @@ const PARTS = {
   },
 }
 
-export default function xray(section, { reduced }) {
+export default function inspect(section, { reduced }) {
   const canvas = section.querySelector('canvas')
-  const tag = section.querySelector('[data-lens-tag]')
-  const tagPart = section.querySelector('[data-lens-part]')
-  const tagHint = section.querySelector('[data-lens-hint]')
-  const tabs = [...section.querySelectorAll('[data-xray]')]
+  const label = section.querySelector('[data-scan-label]')
+  const zOut = section.querySelector('[data-scan-z]')
+  const tabs = [...section.querySelectorAll('[data-part]')]
   const { state, resize } = fitCanvas(canvas)
-  const touch = window.matchMedia('(hover: none)').matches
-  tagHint.textContent = touch ? 'drag' : 'hover'
 
   let key = 'drone'
   let spin = 0.35
-  let lens = { x: 0, y: 0 }
+  let scan = 0.5 // 0 = top, 1 = bottom of the part's screen extent
   let aim = null
   let lastPointer = -1e9
   let cycleStart = performance.now()
   let userPicked = false
-  const CYCLE = 7000
+  const CYCLE = 7500
 
   const select = (k, byUser) => {
     key = k
-    tabs.forEach((t) => t.setAttribute('aria-selected', String(t.dataset.xray === k)))
-    tagPart.textContent = PARTS[k].name
+    tabs.forEach((t) => t.setAttribute('aria-selected', String(t.dataset.part === k)))
     cycleStart = performance.now()
     if (byUser) userPicked = true
   }
-  tabs.forEach((t) => t.addEventListener('click', () => select(t.dataset.xray, true)))
-  select('drone')
+  tabs.forEach((t) => t.addEventListener('click', () => select(t.dataset.part, true)))
 
+  let dragging = false
   const setAim = (e) => {
     const r = canvas.getBoundingClientRect()
-    aim = { x: e.clientX - r.left, y: e.clientY - r.top }
+    aim = (e.clientY - r.top) / r.height
     lastPointer = performance.now()
   }
-  canvas.addEventListener('pointermove', setAim)
-  canvas.addEventListener('pointerdown', setAim)
+  canvas.addEventListener('pointermove', (e) => { if (e.pointerType === 'mouse' || dragging) setAim(e) })
+  canvas.addEventListener('pointerdown', (e) => { dragging = true; setAim(e) })
+  window.addEventListener('pointerup', () => { dragging = false })
 
-  // project (x, y, z) after spinning the part in plan
   const proj = (x, y, z, rot, view) => {
     const c = Math.cos(rot), s = Math.sin(rot)
     const X = x * c - y * s, Y = x * s + y * c
@@ -126,16 +127,14 @@ export default function xray(section, { reduced }) {
       const [sx, sy] = proj(x, y, z, rot, v)
       minX = Math.min(minX, sx); maxX = Math.max(maxX, sx); minY = Math.min(minY, sy); maxY = Math.max(maxY, sy)
     }
-    // fit using a rotation-independent radius so the part doesn't pulse in size while spinning
     const radius = Math.max(maxX - minX, (maxY - minY) * 1.25)
-    const k = Math.min(w / radius, h / (radius * 0.72)) * 0.86
-    return { k, cx: w / 2 - ((minX + maxX) / 2) * k, cy: h / 2 - ((minY + maxY) / 2) * k }
+    const k = Math.min(w / radius, h / (radius * 0.72)) * 0.84
+    return { k, cx: w / 2 - ((minX + maxX) / 2) * k, cy: h / 2 - ((minY + maxY) / 2) * k, top: h / 2 - (radius * 0.36) * k, bottom: h / 2 + (radius * 0.36) * k }
   }
 
   const tracePoly = (ctx, pts) => { pts.forEach(([x, y], i) => (i ? ctx.lineTo(x, y) : ctx.moveTo(x, y))); ctx.closePath() }
 
   const drawPart = (ctx, pieces, rot, view, solid) => {
-    // back-to-front: lower pieces first, then by plan depth
     const order = pieces.map((p) => {
       const cx = p.outline.reduce((a, q) => a + q[0], 0) / p.outline.length
       const cy = p.outline.reduce((a, q) => a + q[1], 0) / p.outline.length
@@ -147,13 +146,11 @@ export default function xray(section, { reduced }) {
       const bot = p.outline.map(([x, y]) => proj(x, y, p.z0, rot, view))
       const n = p.outline.length
       if (solid) {
-        // side walls facing the viewer
         const faces = []
         for (let i = 0; i < n; i++) {
           const j = (i + 1) % n
           const [x1, y1] = p.outline[i], [x2, y2] = p.outline[j]
-          // outward normal in plan, spun
-          let nx = y2 - y1, ny = -(x2 - x1)
+          const nx = y2 - y1, ny = -(x2 - x1)
           const c = Math.cos(rot), s = Math.sin(rot)
           const rx = nx * c - ny * s, ry = nx * s + ny * c
           if (rx + ry <= 0) continue
@@ -161,28 +158,22 @@ export default function xray(section, { reduced }) {
         }
         faces.sort((a, b) => a.d - b.d)
         for (const f of faces) {
-          ctx.beginPath()
-          tracePoly(ctx, [bot[f.i], bot[f.j], top[f.j], top[f.i]])
-          ctx.fillStyle = p.accent ? (f.shade ? '#2a52c9' : '#3a64e0') : (f.shade ? '#6f747e' : '#9298a3')
+          ctx.beginPath(); tracePoly(ctx, [bot[f.i], bot[f.j], top[f.j], top[f.i]])
+          ctx.fillStyle = p.accent ? (f.shade ? '#1d4ed8' : '#2f62f0') : (f.shade ? '#5f6470' : '#878d99')
           ctx.fill()
         }
-        // top face with holes (even-odd)
-        ctx.beginPath()
-        tracePoly(ctx, top)
+        ctx.beginPath(); tracePoly(ctx, top)
         for (const [hx, hy, hr] of p.holes) tracePoly(ctx, circle(hx, hy, hr, 24).map(([x, y]) => proj(x, y, p.z0 + p.h, rot, view)))
-        ctx.fillStyle = p.accent ? '#5a86ff' : '#d4d7dd'
+        ctx.fillStyle = p.accent ? '#5b8cff' : '#cfd3da'
         ctx.fill('evenodd')
-        ctx.strokeStyle = 'rgba(0,0,0,0.22)'
-        ctx.lineWidth = 0.8
-        ctx.stroke()
+        ctx.strokeStyle = 'rgba(0,0,0,0.25)'; ctx.lineWidth = 0.8; ctx.stroke()
       } else {
         ctx.lineWidth = 0.9
-        ctx.strokeStyle = p.accent ? 'rgba(109,152,255,0.85)' : 'rgba(235,236,240,0.55)'
+        ctx.strokeStyle = p.accent ? 'rgba(107,155,255,0.9)' : 'rgba(235,236,240,0.5)'
         ctx.beginPath(); tracePoly(ctx, top); ctx.stroke()
         for (const [hx, hy, hr] of p.holes) { ctx.beginPath(); tracePoly(ctx, circle(hx, hy, hr, 24).map(([x, y]) => proj(x, y, p.z0 + p.h, rot, view))); ctx.stroke() }
-        ctx.strokeStyle = 'rgba(235,236,240,0.18)'
+        ctx.strokeStyle = 'rgba(235,236,240,0.16)'
         ctx.beginPath(); tracePoly(ctx, bot); ctx.stroke()
-        // vertical edges at every few vertices
         const stepV = Math.max(1, Math.floor(n / 10))
         ctx.beginPath()
         for (let i = 0; i < n; i += stepV) { ctx.moveTo(bot[i][0], bot[i][1]); ctx.lineTo(top[i][0], top[i][1]) }
@@ -197,49 +188,41 @@ export default function xray(section, { reduced }) {
     ctx.clearRect(0, 0, w, h)
     const pieces = PARTS[key].pieces
     const view = fitView(pieces, spin, w, h)
-    drawPart(ctx, pieces, spin, view, false)
 
-    // lens: follow the pointer for 2.5 s after it moves, otherwise drift over the part
-    const R = Math.max(70, Math.min(130, Math.min(w, h) * 0.24))
-    if (!lens.x && !lens.y) lens = { x: w / 2, y: h / 2 }
+    // scan position: pointer (for 2.5 s) or a slow sweep
     let target
-    if (aim && now - lastPointer < 2500) target = aim
-    else if (reduced) target = { x: w / 2, y: h / 2 }
-    else {
-      const t = now / 1000
-      target = { x: w / 2 + Math.cos(t * 0.55) * w * 0.16, y: h / 2 + Math.sin(t * 0.8) * h * 0.14 }
-    }
-    lens.x += (target.x - lens.x) * 0.14
-    lens.y += (target.y - lens.y) * 0.14
+    if (aim !== null && now - lastPointer < 2500) target = Math.min(1, Math.max(0, (aim * h - view.top) / (view.bottom - view.top)))
+    else target = reduced ? 0.5 : 0.5 + 0.42 * Math.sin(now / 2200)
+    scan += (target - scan) * 0.14
+    const y = view.top + scan * (view.bottom - view.top)
 
-    ctx.save()
-    ctx.beginPath(); ctx.arc(lens.x, lens.y, R, 0, TAU); ctx.clip()
-    ctx.fillStyle = 'rgba(24,25,32,0.96)'; ctx.fillRect(lens.x - R, lens.y - R, R * 2, R * 2)
+    // above the line: wireframe
+    ctx.save(); ctx.beginPath(); ctx.rect(0, 0, w, y); ctx.clip()
+    drawPart(ctx, pieces, spin, view, false)
+    ctx.restore()
+    // below the line: solid
+    ctx.save(); ctx.beginPath(); ctx.rect(0, y, w, h - y); ctx.clip()
     drawPart(ctx, pieces, spin, view, true)
     ctx.restore()
-    ctx.beginPath(); ctx.arc(lens.x, lens.y, R, 0, TAU)
-    ctx.strokeStyle = 'rgba(255,255,255,0.45)'; ctx.lineWidth = 1; ctx.stroke()
-    // ticks
-    ctx.beginPath()
-    for (const [dx, dy] of [[0, -1], [1, 0], [0, 1], [-1, 0]]) { ctx.moveTo(lens.x + dx * (R - 8), lens.y + dy * (R - 8)); ctx.lineTo(lens.x + dx * (R + 6), lens.y + dy * (R + 6)) }
-    ctx.stroke()
 
-    const tx = Math.min(w - 170, Math.max(4, lens.x + R * 0.72))
-    const ty = Math.max(4, lens.y - R - 10)
-    tag.style.transform = `translate(${tx}px, ${ty}px)`
+    // the scan line itself
+    ctx.fillStyle = 'rgba(107,155,255,0.12)'; ctx.fillRect(0, y - 14, w, 14)
+    ctx.fillStyle = '#6b9bff'; ctx.fillRect(0, y - 1, w, 2)
+    label.style.transform = `translateY(${Math.round(y - 12)}px)`
+    zOut.textContent = ((1 - scan) * PARTS[key].height).toFixed(1)
   }
 
   new ResizeObserver(() => { resize(); draw(performance.now()) }).observe(canvas)
+  select('drone')
 
   return {
     frame(now, dt) {
-      if (!reduced) spin += dt * 0.00012
-      // auto-advance tabs until the visitor picks one
+      if (!reduced) spin += dt * 0.0001
       const p = Math.min(1, (now - cycleStart) / CYCLE)
       tabs.forEach((t) => t.querySelector('i').style.setProperty('--p', t.getAttribute('aria-selected') === 'true' ? (userPicked ? 1 : p) : 0))
       if (!userPicked && !reduced && p >= 1) {
-        const i = tabs.findIndex((t) => t.dataset.xray === key)
-        select(tabs[(i + 1) % tabs.length].dataset.xray)
+        const i = tabs.findIndex((t) => t.dataset.part === key)
+        select(tabs[(i + 1) % tabs.length].dataset.part)
       }
       draw(now)
     },

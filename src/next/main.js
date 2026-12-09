@@ -1,17 +1,17 @@
-// Scroll-story controller for /next: pinned-scene progress, nav state, menu, scene lifecycle.
+// Scroll-story controller for /next: pinned-scene progress, top-bar state (layer label, active
+// link, dark mode, print-progress line), menu, and one shared animation loop for visible scenes.
 import './next.css'
 import hero from './hero.js'
-import xray from './xray.js'
+import inspect from './inspect.js'
 import speed from './speed.js'
 import lynx from './lynx.js'
-import factory from './factory.js'
-import india from './india.js'
-import drop from './drop.js'
+import fleet from './fleet.js'
+import place from './place.js'
+import upload from './upload.js'
 
 const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches
-const factories = { hero, xray, speed, lynx, factory, india, drop }
+const factories = { hero, inspect, speed, lynx, fleet, place, upload }
 
-// ---------- Scenes ----------
 // Each scene module: (section, { reduced }) → { progress?(p), frame?(t, dt), resize?() }
 const scenes = [...document.querySelectorAll('[data-scene]')].map((el) => {
   const api = factories[el.dataset.scene]?.(el, { reduced }) || {}
@@ -31,7 +31,7 @@ const onScroll = () => {
   for (const s of scenes) {
     if (s.visible && s.api.progress) s.api.progress(reduced ? 1 : s.pinned ? progressOf(s.el) : 1)
   }
-  updateNav()
+  updateBar()
 }
 window.addEventListener('scroll', () => { if (!ticking) { ticking = true; requestAnimationFrame(onScroll) } }, { passive: true })
 window.addEventListener('resize', () => { scenes.forEach((s) => s.api.resize?.()); onScroll() })
@@ -45,7 +45,6 @@ const io = new IntersectionObserver((entries) => {
 }, { rootMargin: '10% 0px' })
 scenes.forEach((s) => io.observe(s.el))
 
-// One animation loop for every visible scene that animates over time
 let raf = 0
 let last = 0
 const loop = (now) => {
@@ -62,25 +61,31 @@ const loop = (now) => {
 const kick = () => { if (!raf) raf = requestAnimationFrame(loop) }
 document.addEventListener('visibilitychange', () => { if (!document.hidden) kick() })
 
-// ---------- Nav: active section + dark mode over dark scenes ----------
-const nav = document.querySelector('[data-nav]')
+// ---------- Top bar ----------
+const bar = document.querySelector('[data-nav]')
 const links = [...document.querySelectorAll('[data-section]')]
+const layerNum = document.querySelector('[data-layer-num]')
+const layerName = document.querySelector('[data-layer-name]')
+const progress = document.querySelector('[data-progress]')
+const footer = document.querySelector('.nx-footer')
 
-function updateNav() {
-  const probe = (nav.getBoundingClientRect().bottom + 8)
-  let dark = false
-  let active = null
+function updateBar() {
+  const probe = bar.offsetHeight + 4
+  let current = null
   for (const s of scenes) {
     const r = s.el.getBoundingClientRect()
-    if (r.top <= probe && r.bottom > probe) {
-      dark = s.el.classList.contains('nx-dark')
-      active = s.el.id
-    }
+    if (r.top <= probe && r.bottom > probe) current = s.el
   }
-  const footer = document.querySelector('.nx-footer').getBoundingClientRect()
-  if (footer.top <= probe) dark = true
-  nav.classList.toggle('is-dark', dark)
-  links.forEach((a) => a.classList.toggle('is-active', a.dataset.section === active))
+  const overFooter = footer.getBoundingClientRect().top <= probe
+  const dark = overFooter || (current && !current.classList.contains('nx-light'))
+  bar.classList.toggle('is-dark', !!dark)
+  if (current?.dataset.layer) {
+    const [num, ...name] = current.dataset.layer.split(' ')
+    if (layerNum.textContent !== num) { layerNum.textContent = num; layerName.textContent = name.join(' ') }
+  }
+  links.forEach((a) => a.classList.toggle('is-active', a.dataset.section === current?.id))
+  const max = document.documentElement.scrollHeight - window.innerHeight
+  progress.style.transform = `scaleX(${max > 0 ? window.scrollY / max : 0})`
 }
 
 // ---------- Mobile menu ----------

@@ -10,7 +10,7 @@ SRC = Path('images')
 OUT = Path('public/img')
 WIDTHS = (480, 960, 1600)
 # Source images used on the site (logo/team composite are inputs for other assets)
-SOURCES = ['lynx-350.png', 'twin-dry.png', 'lynx-320.png']
+SOURCES = ['lynx-350.png', 'twin-dry.png', 'lynx-320.png', 'lynx-350-front.png']
 
 OUT.mkdir(parents=True, exist_ok=True)
 for name in SOURCES:
