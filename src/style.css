@@ -1548,3 +1548,7 @@ html:not(.js) .hero-stage { display: none; }
 
   @view-transition { navigation: none; }
 }
+
+/* Careers: the address is shown in full so it works without a mail app */
+.careers-mail { color: var(--blue-fill, #0071e3); font-weight: 600; white-space: nowrap; }
+.careers-mail:hover { text-decoration: underline; }

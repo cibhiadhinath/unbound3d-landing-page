@@ -63,3 +63,22 @@ if (cta && hero && footer && 'IntersectionObserver' in window) {
     })
   }
 }
+
+// ---------- Copy-to-clipboard buttons (e.g. the careers email, for visitors without a mail app) ----------
+document.querySelectorAll('[data-copy]').forEach((btn) => {
+  const label = btn.textContent
+  btn.addEventListener('click', async () => {
+    const text = btn.dataset.copy
+    try {
+      await navigator.clipboard.writeText(text)
+    } catch {
+      const t = Object.assign(document.createElement('textarea'), { value: text })
+      document.body.append(t)
+      t.select()
+      document.execCommand('copy')
+      t.remove()
+    }
+    btn.textContent = 'Copied ✓'
+    setTimeout(() => { btn.textContent = label }, 2000)
+  })
+})
