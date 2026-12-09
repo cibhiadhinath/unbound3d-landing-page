@@ -1,42 +1,48 @@
-// Fleet: tiles of the real Lynx 350 photo with an illustrative status overlay. Scrolling runs the
-// jobs forward (layer counters and progress bars); each tile is at a different point in its job.
-const JOBS = [
-  { id: 'Lynx 350 · 01', layers: 412, start: 0.15 },
-  { id: 'Lynx 350 · 02', layers: 268, start: 0.55 },
-  { id: 'Lynx 350 · 03', layers: 590, start: 0.0 },
-  { id: 'Lynx 350 · 04', layers: 334, start: 0.32 },
-]
-
+// Fleet film: a muted, looping product film of the Lynx 350. It loads only when the section is
+// near, plays while it's on screen and pauses when it isn't; phones get the 960 px encode.
+// A Pause/Play control is always available. Reduced motion: no autoplay, poster until Play.
 export default function fleet(section, { reduced }) {
-  const grid = section.querySelector('[data-fleet]')
-  const tpl = grid.querySelector('template')
-  const narrow = window.matchMedia('(max-width: 999px)')
+  const video = section.querySelector('video')
+  const toggle = section.querySelector('[data-film-toggle]')
+  const time = section.querySelector('[data-film-time]')
+  const small = window.matchMedia('(max-width: 899px)').matches
+  let loaded = false
+  let userPaused = reduced
+  let onScreen = false
 
-  const tiles = JOBS.map((job) => {
-    const node = tpl.content.firstElementChild.cloneNode(true)
-    node.querySelector('img').alt = `${job.id} printing`
-    node.querySelector('.nx-tile-id').textContent = job.id
-    node.querySelector('.nx-tile-layer em').textContent = job.layers
-    grid.append(node)
-    return {
-      job, node,
-      layer: node.querySelector('.nx-tile-layer b'),
-      bar: node.querySelector('.nx-tile-bar i'),
-      state: node.querySelector('.nx-tile-state'),
-    }
-  })
+  if (small) video.poster = video.dataset.posterSm
 
-  return {
-    progress(p) {
-      tiles.forEach((t, i) => {
-        t.node.hidden = narrow.matches && i > 3
-        const prog = reduced ? 0.6 : Math.min(1, t.job.start + p * 0.9)
-        const done = prog >= 1
-        t.layer.textContent = done ? t.job.layers : Math.floor(prog * t.job.layers)
-        t.bar.style.transform = `scaleX(${prog})`
-        t.state.classList.toggle('is-done', done)
-        t.state.lastChild.textContent = done ? ' Done' : ' Printing'
-      })
-    },
+  const load = () => {
+    if (loaded) return
+    loaded = true
+    video.src = small ? video.dataset.srcSm : video.dataset.srcLg
+    video.preload = 'auto'
   }
+
+  const sync = () => {
+    toggle.textContent = video.paused ? 'Play' : 'Pause'
+    toggle.setAttribute('aria-pressed', String(!video.paused))
+  }
+  const play = () => { load(); video.play().then(sync).catch(sync) }
+
+  toggle.addEventListener('click', () => {
+    if (video.paused) { userPaused = false; play() } else { userPaused = true; video.pause(); sync() }
+  })
+  video.addEventListener('timeupdate', () => {
+    const s = Math.floor(video.currentTime)
+    time.textContent = `00:${String(s).padStart(2, '0')}`
+  })
+  video.addEventListener('pause', sync)
+  video.addEventListener('play', sync)
+
+  // start fetching a little before it scrolls into view
+  new IntersectionObserver(([e]) => { if (e.isIntersecting) load() }, { rootMargin: '600px 0px' }).observe(section)
+  new IntersectionObserver(([e]) => {
+    onScreen = e.isIntersecting
+    if (onScreen && !userPaused) play()
+    else if (!onScreen && !video.paused) video.pause()
+  }, { threshold: 0.3 }).observe(video)
+
+  sync()
+  return {}
 }

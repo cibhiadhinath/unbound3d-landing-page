@@ -11,3 +11,6 @@ dist
 # Verification output (regenerate with scripts/*.mjs)
 screenshots/
 reports/lighthouse/**/*.html
+
+# Video masters (web encodes live in public/video)
+images/video/

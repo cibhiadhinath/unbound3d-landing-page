@@ -135,33 +135,22 @@
             </div>
         </section>
 
-        <!-- L05 · Fleet -->
-        <section class="nx-pin nx-scene nx-dark nx-fleet" id="fleet" data-scene="fleet" data-layer="L05 Fleet" style="--len: 200vh">
-            <div class="nx-sticky">
-                <div class="nx-wrap nx-fleet-head">
-                    <p class="nx-mono nx-tag">L05 — Fleet</p>
-                    <h2 class="nx-display nx-display--md">Printing while Bengaluru sleeps.</h2>
-                    <p class="nx-sub">Long jobs run overnight on our in-house printers, so parts are ready sooner.</p>
-                </div>
-                <div class="nx-fleet-grid" data-fleet>
-                    <!-- tiles are cloned from this template by fleet.js -->
-                    <template data-tile>
-                        <article class="nx-tile">
-                            <picture>
-                                <source type="image/avif" srcset="/img/lynx-350-front-480.avif">
-                                <source type="image/webp" srcset="/img/lynx-350-front-480.webp">
-                                <img src="/img/lynx-350-front-480.jpg" alt="" width="480" height="598" loading="lazy">
-                            </picture>
-                            <div class="nx-tile-hud nx-mono">
-                                <span class="nx-tile-id"></span>
-                                <span class="nx-tile-state"><i></i> Printing</span>
-                                <span class="nx-tile-layer">Layer <b>0</b> / <em>0</em></span>
-                                <span class="nx-tile-bar"><i></i></span>
-                            </div>
-                        </article>
-                    </template>
-                </div>
-                <p class="nx-wrap nx-note">Status overlays are illustrative.</p>
+        <!-- L05 · Fleet (film) -->
+        <section class="nx-scene nx-film-scene" id="fleet" data-scene="fleet" data-layer="L05 Fleet">
+            <div class="nx-wrap nx-fleet-head">
+                <p class="nx-mono nx-tag">L05 — Fleet</p>
+                <h2 class="nx-display nx-display--md">Printing while Bengaluru sleeps.</h2>
+                <p class="nx-sub">Long jobs run overnight on our in-house printers, so parts are ready sooner.</p>
+            </div>
+            <div class="nx-wrap">
+                <figure class="nx-film" data-film>
+                    <video muted loop playsinline preload="none" poster="/video/lynx-350-film-poster-1440.jpg"
+                        data-src-lg="/video/lynx-350-film-1440.mp4" data-src-sm="/video/lynx-350-film-960.mp4"
+                        data-poster-sm="/video/lynx-350-film-poster-960.jpg" width="1440" height="1080"
+                        aria-label="Film of the Lynx 350 printer: close-ups of the frame, print head and motion system under red light"></video>
+                    <figcaption class="nx-mono"><span>Lynx 350</span><span data-film-time>00:00</span></figcaption>
+                    <button type="button" class="nx-film-toggle nx-mono" data-film-toggle aria-pressed="false">Pause</button>
+                </figure>
             </div>
         </section>
 

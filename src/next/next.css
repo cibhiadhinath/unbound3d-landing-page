@@ -387,35 +387,6 @@ button { font: inherit; color: inherit; }
   .nx-leaders line.is-on { stroke-dashoffset: 0; }
 }
 
-/* ---------- L05 · Fleet ---------- */
-.nx-fleet .nx-sticky { grid-template-rows: auto 1fr auto; gap: 18px; padding: calc(var(--bar-h) + 28px) 0 16px; }
-.nx-fleet-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; width: 100%; max-width: 1240px; min-height: 0; margin-inline: auto; padding-inline: var(--gutter); }
-
-@media (min-width: 1000px) { .nx-fleet-grid { grid-template-columns: repeat(4, 1fr); gap: 14px; } }
-
-.nx-tile { position: relative; min-height: 0; overflow: hidden; background: var(--navy); border: 1px solid var(--line-light); }
-.nx-tile picture, .nx-tile img { width: 100%; height: 100%; }
-.nx-tile img { object-fit: cover; object-position: 50% 40%; transition: filter 600ms var(--ease); }
-
-.nx-tile-hud {
-  position: absolute;
-  inset: auto 0 0 0;
-  display: grid;
-  gap: 6px;
-  padding: 10px 12px 12px;
-  background: linear-gradient(180deg, rgba(11, 12, 14, 0), rgba(11, 12, 14, 0.92) 38%);
-  color: var(--muted-light);
-  font-size: 0.68rem;
-}
-
-.nx-tile-id { color: var(--text-light); }
-.nx-tile-state i { display: inline-block; width: 7px; height: 7px; margin-right: 6px; border-radius: 50%; background: #34d399; box-shadow: 0 0 8px #34d399; }
-.nx-tile-state.is-done i { background: var(--blue-light); box-shadow: 0 0 8px var(--blue-light); }
-.nx-tile-layer b { color: var(--text-light); font-weight: 600; }
-.nx-tile-layer em { font-style: normal; }
-.nx-tile-bar { height: 3px; background: rgba(255, 255, 255, 0.12); }
-.nx-tile-bar i { display: block; height: 100%; background: var(--blue-light); transform: scaleX(0); transform-origin: left; }
-
 /* ---------- L06 · Credentials ---------- */
 .nx-trust .nx-sticky { align-items: center; padding: calc(var(--bar-h) + 24px) 0 24px; }
 .nx-trust-grid { display: grid; gap: 28px; align-items: center; }
@@ -516,3 +487,48 @@ button { font: inherit; color: inherit; }
   .nx-lynx-photo { width: min(200px, 46vw); }
   .nx-lynx-head .nx-display { font-size: 1.7rem; }
 }
+
+/* ---------- L05 · Fleet film ---------- */
+.nx-film-scene { padding: calc(var(--bar-h) + 56px) 0 64px; background: #050506; color: var(--text-light); }
+.nx-film-scene .nx-tag { color: var(--blue-light); }
+.nx-film-scene .nx-sub { color: var(--muted-light); }
+.nx-film-scene .nx-wrap + .nx-wrap { margin-top: 32px; }
+
+.nx-film {
+  position: relative;
+  aspect-ratio: 4 / 3;
+  max-height: 82svh;
+  margin: 0 auto;
+  overflow: hidden;
+  background: #000;
+  border: 1px solid var(--line-light);
+}
+
+.nx-film video { width: 100%; height: 100%; object-fit: cover; }
+
+.nx-film figcaption {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  display: flex;
+  justify-content: space-between;
+  padding: 12px 14px;
+  background: linear-gradient(180deg, transparent, rgba(0, 0, 0, 0.6));
+  color: var(--muted-light);
+  pointer-events: none;
+}
+
+.nx-film-toggle {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  min-height: 36px;
+  padding: 0 12px;
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  background: rgba(0, 0, 0, 0.45);
+  color: var(--text-light);
+  cursor: pointer;
+}
+
+.nx-film-toggle:hover { border-color: rgba(255, 255, 255, 0.6); }
