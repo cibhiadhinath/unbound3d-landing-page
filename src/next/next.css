@@ -420,6 +420,55 @@ button { font: inherit; color: inherit; }
 @media (min-width: 1000px) { .nx-trust-grid { grid-template-columns: 1.1fr 0.9fr; gap: 56px; } }
 @media (max-width: 999px) { .nx-map-svg { width: min(300px, 62vw); } .nx-trust-grid { gap: 12px; } .nx-creds { margin-top: 16px; } .nx-creds li { min-height: 50px; } }
 
+/* ---------- L07 · Customers ---------- */
+.nx-clients { border-top: 1px solid var(--line-dark, rgba(17, 17, 19, 0.08)); }
+.nx-clients .nx-sticky { align-items: center; padding: calc(var(--bar-h) + 24px) 0 32px; }
+.nx-clients-inner { display: grid; gap: clamp(20px, 4vh, 40px); }
+.nx-clients-head { display: flex; flex-wrap: wrap; align-items: baseline; column-gap: 20px; }
+.nx-clients-head .nx-tag { flex-basis: 100%; }
+.nx-clients-title { font-size: clamp(1.25rem, 1rem + 1vw, 1.75rem); font-weight: 600; letter-spacing: -0.02em; color: var(--muted-dark); }
+.nx-clients-count { margin-left: auto; color: var(--muted-dark); }
+.nx-clients-count b { color: var(--blue); font-weight: 500; }
+
+.nx-clients-list {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.12em 0;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: clamp(1.45rem, 0.7rem + 2.9vw, 3.9rem);
+  font-weight: 700;
+  line-height: 1.08;
+  letter-spacing: -0.035em;
+  color: var(--ink);
+}
+
+.nx-clients-list li { white-space: nowrap; }
+.nx-clients-list li:not(:last-child)::after {
+  content: "/";
+  margin: 0 0.32em;
+  font-weight: 300;
+  color: var(--blue);
+  opacity: 0.45;
+  -webkit-text-stroke: 0;
+}
+
+/* unprinted = outline only (JS sets the start state, so names stay readable without it) */
+.js .nx-clients-list li {
+  color: transparent;
+  -webkit-text-stroke: 1px rgba(17, 17, 19, 0.28);
+  transition: color 0.35s var(--ease), -webkit-text-stroke-color 0.35s var(--ease);
+}
+.js .nx-clients-list li::after { color: var(--blue); }
+.js .nx-clients-list li.is-on { color: var(--ink); -webkit-text-stroke-color: transparent; }
+.js .nx-clients-list li.is-cur { color: var(--blue); }
+
+@media (max-width: 999px) {
+  .nx-clients-list li:not(:last-child)::after { margin: 0 0.24em; }
+}
+
 /* ---------- L07 · Your part ---------- */
 .nx-upload { padding: calc(var(--bar-h) + 64px) 0 72px; }
 .nx-upload-grid { display: grid; gap: 32px; align-items: center; }
@@ -526,3 +575,12 @@ button { font: inherit; color: inherit; }
 }
 
 .nx-film-toggle:hover { border-color: rgba(255, 255, 255, 0.6); }
+
+/* Short phones (iPhone SE etc.): keep all 22 customer names on one screen */
+@media (max-width: 999px) and (max-height: 740px) {
+  .nx-clients .nx-sticky { padding-top: calc(var(--bar-h) + 12px); padding-bottom: 16px; }
+  .nx-clients-inner { gap: 14px; }
+  .nx-clients .nx-tag { margin-bottom: 8px; }
+  .nx-clients-title { font-size: 1.1rem; }
+  .nx-clients-list { font-size: min(1.45rem, 3.2svh); }
+}

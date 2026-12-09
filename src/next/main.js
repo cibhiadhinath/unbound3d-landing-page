@@ -8,9 +8,10 @@ import lynx from './lynx.js'
 import fleet from './fleet.js'
 import place from './place.js'
 import upload from './upload.js'
+import clients from './clients.js'
 
 const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches
-const factories = { hero, inspect, speed, lynx, fleet, place, upload }
+const factories = { hero, inspect, speed, lynx, fleet, place, clients, upload }
 
 // Reduced motion = calm mode: scroll-driven scenes still respond to the visitor's own scrolling
 // (they control the pace); only motion that runs by itself (sway, spin, auto-advance) is dropped.
