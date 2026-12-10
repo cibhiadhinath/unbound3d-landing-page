@@ -892,7 +892,7 @@ html { overflow-x: clip; }
 
 /* ==========================================================================
    Black and white. Neutral near-black (never #000), white and greys only;
-   white is the accent. Photos and the film are shown in greyscale.
+   white is the accent. Photos and the film keep their colour.
    ========================================================================== */
 :root {
   --ink: #111111;
@@ -911,9 +911,6 @@ html { overflow-x: clip; }
   --blue-grad: linear-gradient(180deg, #ffffff 0%, #e4e4e4 100%);
 }
 html, body { background-color: var(--bg); }
-img { filter: grayscale(1) !important; }
-video { filter: grayscale(1); }
-.nx-film video { filter: grayscale(1) brightness(2.1) contrast(1.25); }
 
 /* accent lines in headlines: a quieter grey instead of colour */
 .nx-display .is-accent, .nx-display em, .nx-quote .w.is-accent.is-on { color: #8c8c8c; }

@@ -1672,7 +1672,7 @@ body {
 
 /* ==========================================================================
    Black and white (matches the homepage): neutral near-black, white accent,
-   greyscale photos.
+   photos keep their colour.
    ========================================================================== */
 :root, .theme-dark {
   --bg: #131313;
@@ -1689,7 +1689,6 @@ body {
   --success: #d6d6d6;
   --danger: #ededed;
 }
-img, video { filter: grayscale(1); }
 .brand-mark { filter: none; }
 a:not(.btn) { text-decoration-color: rgba(255, 255, 255, 0.35); }
 .btn-primary { --btn-bg: #f2f2f2; --btn-fg: #111111; --btn-border: transparent; box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.6), 0 1px 2px rgba(0, 0, 0, 0.4); }
@@ -1706,7 +1705,6 @@ a:not(.btn) { text-decoration-color: rgba(255, 255, 255, 0.35); }
 .page-hero::before, .theme-dark::before, .lynx-show::before, .cta-band::before { background: radial-gradient(closest-side, rgba(255, 255, 255, 0.05), transparent); }
 .site-nav a[aria-current="page"] .nav-label { color: inherit; }
 .site-nav a[aria-current="page"]:not(.nav-cta) { text-decoration: underline; text-underline-offset: 6px; text-decoration-thickness: 1px; }
-img { filter: grayscale(1) !important; }
 .brand-mark { filter: none !important; }
 
 /* Phones: no button rows in page heroes and no bottom bar; one floating WhatsApp button */
