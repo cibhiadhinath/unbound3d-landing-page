@@ -22,23 +22,38 @@ const scenes = [...document.querySelectorAll('[data-scene]')].map((el) => {
   return { el, api, visible: false, scrub: el.hasAttribute('data-scrub') }
 })
 
-// Nothing is pinned: the page scrolls freely. A scrubbed section plays as it comes up the screen,
-// 0 when its top enters at the bottom, 1 when its top is a tenth of the way down.
+// Nothing is pinned: the page scrolls freely. The hero scrubs with the first part of the scroll;
+// every other story scene plays on its own once it is properly on screen (top above 55% of the
+// viewport), at its own pace, and resets when it drops back below the screen so it replays.
 // Uses the large-viewport height, so the iPhone address bar showing/hiding doesn't jolt it.
 const vh = () => document.documentElement.clientHeight
-const progressOf = (el) => {
-  // the hero starts on screen: it plays over the first ~half screen of scrolling instead
-  if (el.dataset.scrub === 'top') return Math.min(1, Math.max(0, window.scrollY / (vh() * (window.innerWidth >= 1000 ? 0.32 : 0.55))))
-  const top = el.getBoundingClientRect().top
-  return Math.min(1, Math.max(0, (vh() - top) / (vh() * 0.9)))
+const PLAY_MS = { speed: 2800, lynx: 2600, place: 2200, clients: 4200 }
+const heroProgress = () => Math.min(1, Math.max(0, window.scrollY / (vh() * (window.innerWidth >= 1000 ? 0.32 : 0.55))))
+const ease = (t) => 1 - Math.pow(1 - t, 3)
+
+function checkPlays() {
+  for (const s of scenes) {
+    if (!s.scrub || s.el.dataset.scrub === 'top' || !s.api.progress) continue
+    const r = s.el.getBoundingClientRect()
+    if (!s.started && r.top < vh() * 0.55 && r.bottom > vh() * 0.35) {
+      s.started = performance.now()
+      if (reduced) s.api.progress(1)
+      else kick()
+    } else if (s.started && r.top > vh() * 0.97) {
+      s.started = 0
+      s.done = false
+      s.api.progress(0)
+    }
+  }
 }
 
 let ticking = false
 const onScroll = () => {
   ticking = false
   for (const s of scenes) {
-    if (s.visible && s.api.progress) s.api.progress(s.scrub ? progressOf(s.el) : 1)
+    if (s.visible && s.api.progress && (!s.scrub || s.el.dataset.scrub === 'top')) s.api.progress(s.scrub ? heroProgress() : 1)
   }
+  checkPlays()
   updateBar()
 }
 window.addEventListener('scroll', () => { if (!ticking) { ticking = true; requestAnimationFrame(onScroll) } }, { passive: true })
@@ -53,7 +68,11 @@ const io = new IntersectionObserver((entries) => {
   for (const e of entries) {
     const s = scenes.find((x) => x.el === e.target)
     s.visible = e.isIntersecting
-    if (s.visible) { s.api.progress?.(s.scrub ? progressOf(s.el) : 1); kick() }
+    if (!s.visible) continue
+    if (!s.scrub) s.api.progress?.(1)
+    else if (s.el.dataset.scrub === 'top') s.api.progress?.(heroProgress())
+    else if (!s.started) s.api.progress?.(0)
+    kick()
   }
 }, { rootMargin: '10% 0px' })
 scenes.forEach((s) => io.observe(s.el))
@@ -67,6 +86,12 @@ const loop = (now) => {
   let any = false
   for (const s of scenes) {
     if (s.visible && s.api.frame) { s.api.frame(now, dt); any = true }
+    if (s.started && !s.done && !reduced) {
+      const t = Math.min(1, (now - s.started) / (PLAY_MS[s.el.dataset.scene] || 2600))
+      s.api.progress(ease(t))
+      s.done = t >= 1
+      if (!s.done) any = true
+    }
   }
   if (any && !document.hidden) raf = requestAnimationFrame(loop)
   else last = 0
