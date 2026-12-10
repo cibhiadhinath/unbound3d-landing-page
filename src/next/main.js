@@ -27,6 +27,8 @@ const scenes = [...document.querySelectorAll('[data-scene]')].map((el) => {
 // Uses the large-viewport height, so the iPhone address bar showing/hiding doesn't jolt it.
 const vh = () => document.documentElement.clientHeight
 const progressOf = (el) => {
+  // the hero starts on screen: it plays over the first ~half screen of scrolling instead
+  if (el.dataset.scrub === 'top') return Math.min(1, Math.max(0, window.scrollY / (vh() * (window.innerWidth >= 1000 ? 0.32 : 0.55))))
   const top = el.getBoundingClientRect().top
   return Math.min(1, Math.max(0, (vh() - top) / (vh() * 0.9)))
 }

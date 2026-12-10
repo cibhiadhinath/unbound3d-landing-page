@@ -793,11 +793,9 @@ html { overflow-x: clip; }
 
 /* ---------- L01 · Print (hero) ---------- */
 .nx-hero .nx-sticky { grid-template-rows: auto auto; align-content: center; gap: 12px; padding-bottom: 32px; }
-.nx-hero-stage { margin: 0; display: grid; gap: 10px; justify-items: center; }
-.nx-hero-canvas { width: 100%; height: clamp(280px, 40svh, 420px); }
-.nx-hero-read { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px 18px; font-size: 0.75rem; color: var(--muted-dark); }
-.nx-hero-read i { font-style: normal; opacity: 0.75; }
-.nx-hero-read b { display: inline-block; min-width: 5ch; color: var(--text-dark); font-weight: 500; font-variant-numeric: tabular-nums; }
+.nx-hero-stage { position: relative; margin: 0; }
+.nx-hero-canvas { display: block; width: 100%; height: clamp(300px, 46svh, 460px); }
+.nx-hero-state { position: absolute; right: 0; bottom: 0; color: var(--muted-dark); }
 @media (min-width: 1000px) {
   .nx-hero .nx-sticky { grid-template-rows: 1fr; min-height: 100svh; padding-bottom: 24px; }
   .nx-hero-canvas { height: min(68svh, 640px); }
