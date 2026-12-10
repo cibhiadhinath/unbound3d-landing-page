@@ -93,8 +93,8 @@
         </a>
         <p class="nx-layer" aria-hidden="true"><span data-layer-num>L01</span> <span data-layer-name>Assembly</span></p>
         <nav class="nx-links" aria-label="Sections">
-            <a href="#inspect" data-section="inspect">Inspect</a>
             <a href="#quote" data-section="quote">Quote</a>
+            <a href="#inspect" data-section="inspect">Inspect</a>
             <a href="#lynx" data-section="lynx">Lynx 350</a>
             <a href="#fleet" data-section="fleet">Fleet</a>
             <a href="#trust" data-section="trust">Credentials</a>
@@ -104,8 +104,8 @@
             <span class="visually-hidden">Menu</span><span class="nx-menu-bars" aria-hidden="true"></span>
         </button>
         <div class="nx-sheet" id="nx-sheet" data-sheet>
-            <a href="#inspect">Inspect</a>
             <a href="#quote">Quote</a>
+            <a href="#inspect">Inspect</a>
             <a href="#lynx">Lynx 350</a>
             <a href="#fleet">Fleet</a>
             <a href="#trust">Credentials</a>
@@ -127,7 +127,7 @@
                     <h1 class="nx-display">Manufacturing<br>made right.</h1>
                     <p class="nx-sub">Engineering-led manufacturing of high-performance parts for drone, defence, robotics and EV teams.</p>
                     <div class="nx-actions">
-                        <a href="https://hanzof.com" class="nx-btn nx-btn--accent nx-btn--lg" rel="noopener">Get a quote</a>
+                        <a href="https://hanzof.com" class="nx-btn nx-btn--accent nx-btn--lg nx-cta" rel="noopener">Get a quote</a>
                         <a href="https://wa.me/917558150570" class="nx-btn nx-btn--ghost nx-btn--lg" rel="noopener">Talk to an engineer</a>
                     </div>
                 </div>
@@ -138,10 +138,26 @@
             </div>
         </section>
 
-        <!-- L02 · Inspect -->
-        <section class="nx-scene nx-dark nx-inspect" id="inspect" data-scene="inspect" data-layer="L02 Inspect">
+        <!-- L02 · Quote -->
+        <section class="nx-pin nx-scene nx-light nx-quote" id="quote" data-scene="speed" data-layer="L02 Quote" style="--len: 190vh">
+            <div class="nx-sticky">
+                <div class="nx-wrap nx-quote-inner">
+                    <p class="nx-mono nx-tag">L02 — Quote</p>
+                    <h2 class="nx-display nx-display--md nx-reveal-words" data-words>Send the CAD.<br>Get a reviewed quote in hours.</h2>
+                    <div class="nx-clock" aria-hidden="true"><span data-clock>09:00</span><small class="nx-mono">IST</small></div>
+                    <ol class="nx-timeline" aria-label="From upload to quote">
+                        <li data-step="0"><span class="nx-mono">01</span><b>Upload</b><span>CAD on Hanzof</span></li>
+                        <li data-step="1"><span class="nx-mono">02</span><b>Review</b><span>An engineer checks manufacturability</span></li>
+                        <li data-step="2"><span class="nx-mono">03</span><b>Quote</b><span>Within 6 business hours</span></li>
+                    </ol>
+                </div>
+            </div>
+        </section>
+
+        <!-- L03 · Inspect -->
+        <section class="nx-scene nx-dark nx-inspect" id="inspect" data-scene="inspect" data-layer="L03 Inspect">
             <div class="nx-wrap nx-inspect-head">
-                <p class="nx-mono nx-tag">L02 — Inspect</p>
+                <p class="nx-mono nx-tag">L03 — Inspect</p>
                 <h2 class="nx-display nx-display--md">Engineered before it’s made.</h2>
                 <p class="nx-sub">An engineer reviews every design for manufacturability before it reaches a machine. Drag the scan line to look inside.</p>
             </div>
@@ -157,22 +173,6 @@
                     <button role="tab" aria-selected="false" data-part="ev"><i></i><span class="nx-mono">04</span> EV cell tray</button>
                 </div>
                 <p class="nx-note">Illustrative parts.</p>
-            </div>
-        </section>
-
-        <!-- L03 · Quote -->
-        <section class="nx-pin nx-scene nx-light nx-quote" id="quote" data-scene="speed" data-layer="L03 Quote" style="--len: 190vh">
-            <div class="nx-sticky">
-                <div class="nx-wrap nx-quote-inner">
-                    <p class="nx-mono nx-tag">L03 — Quote</p>
-                    <h2 class="nx-display nx-display--md nx-reveal-words" data-words>Send the CAD.<br>Get a reviewed quote in hours.</h2>
-                    <div class="nx-clock" aria-hidden="true"><span data-clock>09:00</span><small class="nx-mono">IST</small></div>
-                    <ol class="nx-timeline" aria-label="From upload to quote">
-                        <li data-step="0"><span class="nx-mono">01</span><b>Upload</b><span>CAD on Hanzof</span></li>
-                        <li data-step="1"><span class="nx-mono">02</span><b>Review</b><span>An engineer checks manufacturability</span></li>
-                        <li data-step="2"><span class="nx-mono">03</span><b>Quote</b><span>Within 6 business hours</span></li>
-                    </ol>
-                </div>
             </div>
         </section>
 
@@ -254,7 +254,7 @@
         </section>
 
         <!-- L07 · Customers -->
-        <section class="nx-pin nx-scene nx-light nx-clients" id="customers" data-scene="clients" data-layer="L07 Customers" style="--len: 190vh">
+        <section class="nx-pin nx-scene nx-light nx-clients" id="customers" data-scene="clients" data-layer="L07 Customers" style="--len: 290vh">
             <div class="nx-sticky">
                 <div class="nx-wrap nx-clients-inner">
                     <div class="nx-clients-head">
@@ -299,7 +299,7 @@
                     <p class="nx-sub" data-upload-msg>Choose an STL or OBJ and see your part built layer by layer, right here in your browser. Nothing is uploaded.</p>
                     <div class="nx-actions">
                         <button type="button" class="nx-btn nx-btn--light nx-btn--lg" data-pick>Choose an STL or OBJ</button>
-                        <a href="https://hanzof.com" class="nx-btn nx-btn--accent nx-btn--lg" rel="noopener">Quote it on Hanzof</a>
+                        <a href="https://hanzof.com" class="nx-btn nx-btn--accent nx-btn--lg nx-cta" rel="noopener">Quote it on Hanzof</a>
                     </div>
                     <input type="file" accept=".stl,.obj,.step,.stp,.iges,.igs,.3mf" data-file class="visually-hidden">
                     <dl class="nx-part-meta nx-mono" data-meta hidden>
@@ -317,17 +317,18 @@
     </main>
 
     <!-- ═══ Footer ═══ -->
-    <footer class="nx-footer nx-dark">
+    <footer class="nx-footer">
         <div class="nx-wrap">
             <div class="nx-footer-top">
+                <p class="nx-mono nx-footer-kicker">Start a project</p>
                 <h2 class="nx-display nx-display--md">Ready when your design is.</h2>
                 <div class="nx-actions">
-                    <a href="https://hanzof.com" class="nx-btn nx-btn--accent nx-btn--lg" rel="noopener">Get a quote</a>
+                    <a href="https://hanzof.com" class="nx-btn nx-btn--light nx-btn--lg nx-cta" rel="noopener">Get a quote</a>
                     <a href="https://wa.me/917558150570" class="nx-btn nx-btn--ghost nx-btn--lg" rel="noopener">WhatsApp an engineer</a>
                 </div>
             </div>
             <div class="nx-footer-grid">
-                <a href="/" class="nx-brand"><img src="/brand/mark-light.png" alt="" width="22" height="22" loading="lazy"><span>Unbound3D</span></a>
+                <a href="/" class="nx-brand"><img src="/brand/mark-dark.png" alt="" width="22" height="22" loading="lazy"><span>Unbound3D</span></a>
                 <div>
                     <h3 class="nx-mono">Site</h3>
                     <a href="/hanzof">Manufacturing</a><a href="/lynx350">Lynx 350</a><a href="/procure">Procurement</a><a href="/about">About</a><a href="/careers">Careers</a>

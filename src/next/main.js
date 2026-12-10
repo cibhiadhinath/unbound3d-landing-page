@@ -80,7 +80,7 @@ function updateBar() {
     if (r.top <= probe && r.bottom > probe) current = s.el
   }
   const overFooter = footer.getBoundingClientRect().top <= probe
-  const dark = overFooter || (current && !current.classList.contains('nx-light'))
+  const dark = !overFooter && current && !current.classList.contains('nx-light')
   bar.classList.toggle('is-dark', !!dark)
   if (current?.dataset.layer) {
     const [num, ...name] = current.dataset.layer.split(' ')
@@ -99,6 +99,38 @@ menu.addEventListener('click', () => setMenu(menu.getAttribute('aria-expanded') 
 sheet.addEventListener('click', (e) => { if (e.target.closest('a')) setMenu(false) })
 document.addEventListener('keydown', (e) => {
   if (e.key === 'Escape' && menu.getAttribute('aria-expanded') === 'true') { setMenu(false); menu.focus() }
+})
+
+// ---------- Section links: land in the middle of the section, not on its top edge ----------
+// Pinned scenes stop where most of the scene has played; others are centred in the viewport.
+document.addEventListener('click', (e) => {
+  const a = e.target.closest('a[href^="#"]')
+  if (!a || e.metaKey || e.ctrlKey || e.shiftKey) return
+  const id = a.getAttribute('href').slice(1)
+  const el = id && document.getElementById(id)
+  if (!el || !el.matches('section')) return
+  e.preventDefault()
+  const top = el.getBoundingClientRect().top + window.scrollY
+  const vh = window.innerHeight
+  const y = el.classList.contains('nx-pin')
+    ? top + (el.offsetHeight - vh) * 0.6
+    : top + Math.max(0, (el.offsetHeight - vh) / 2) - Math.max(0, (vh - el.offsetHeight) / 2)
+  window.scrollTo({ top: Math.max(0, y), behavior: reduced ? 'auto' : 'smooth' })
+  history.replaceState(null, '', `#${id}`)
+})
+
+// ---------- Entry animations: content that isn't scroll-pinned rises in as it arrives ----------
+const risers = document.querySelectorAll(
+  '.nx-scene:not(.nx-pin) .nx-tag, .nx-scene:not(.nx-pin) .nx-display, .nx-scene:not(.nx-pin) .nx-sub, .nx-scene:not(.nx-pin) .nx-actions, .nx-scene:not(.nx-pin) .nx-tabs, .nx-film, .nx-viewer, .nx-footer-top, .nx-footer-grid > *'
+)
+const riseIO = new IntersectionObserver((entries) => {
+  for (const e of entries) if (e.isIntersecting) { e.target.classList.add('is-in'); riseIO.unobserve(e.target) }
+}, { rootMargin: '0px 0px -8% 0px' })
+risers.forEach((el) => {
+  const sibs = [...el.parentElement.children].filter((x) => risers.length && [...risers].includes(x))
+  el.style.setProperty('--d', `${Math.min(4, sibs.indexOf(el)) * 90}ms`)
+  el.classList.add('nx-rise')
+  riseIO.observe(el)
 })
 
 onScroll()

@@ -10,7 +10,7 @@ export default function clients(section) {
 
   return {
     progress(p) {
-      const n = Math.round(smoothstep(0.06, 0.82, p) * N)
+      const n = Math.round(smoothstep(0.04, 0.9, p) * N)
       if (n === shown) return
       shown = n
       items.forEach((li, i) => {

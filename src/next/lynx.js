@@ -7,6 +7,9 @@ export default function lynx(section, { reduced }) {
   const dots = [...stage.querySelectorAll('[data-dot]')]
   const svg = stage.querySelector('.nx-leaders')
   const NS = 'http://www.w3.org/2000/svg'
+  const phoneMQ = window.matchMedia('(max-width: 999px)')
+  let phone = phoneMQ.matches
+  phoneMQ.addEventListener('change', (m) => { phone = m.matches })
   const lines = specs.map(() => {
     const l = document.createElementNS(NS, 'line')
     l.setAttribute('pathLength', '1')
@@ -33,7 +36,8 @@ export default function lynx(section, { reduced }) {
   return {
     progress(p) {
       specs.forEach((li, i) => {
-        const on = p > 0.12 + i * 0.17
+        // phones: specs arrive soon after the scene pins so the screen is never empty
+        const on = phone ? p > 0.02 + i * 0.1 : p > 0.12 + i * 0.17
         li.classList.toggle('is-on', on)
         dots[i].classList.toggle('is-on', on)
         lines[i].classList.toggle('is-on', on)
