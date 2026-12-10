@@ -9,9 +9,10 @@ import fleet from './fleet.js'
 import place from './place.js'
 import upload from './upload.js'
 import clients from './clients.js'
+import start from './start.js'
 
 const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches
-const factories = { hero, inspect, speed, lynx, fleet, place, clients, upload }
+const factories = { hero, inspect, speed, start, lynx, fleet, place, clients, upload }
 
 // Reduced motion = calm mode: scroll-driven scenes still respond to the visitor's own scrolling
 // (they control the pace); only motion that runs by itself (sway, spin, auto-advance) is dropped.
@@ -79,8 +80,7 @@ function updateBar() {
     const r = s.el.getBoundingClientRect()
     if (r.top <= probe && r.bottom > probe) current = s.el
   }
-  const overFooter = footer.getBoundingClientRect().top <= probe
-  const dark = !overFooter && current && !current.classList.contains('nx-light')
+  const dark = true // single graphite theme
   bar.classList.toggle('is-dark', !!dark)
   if (current?.dataset.layer) {
     const [num, ...name] = current.dataset.layer.split(' ')
@@ -133,4 +133,48 @@ risers.forEach((el) => {
   riseIO.observe(el)
 })
 
+// ---------- Sticky quote bar: after the first screen, hidden over the starter and footer ----------
+const dock = document.querySelector('[data-dock]')
+const heroSec = document.getElementById('top')
+const startSec = document.getElementById('start')
+let dockClosed = sessionStorage.getItem('nx-dock') === 'closed'
+const inView = (el) => { const r = el.getBoundingClientRect(); return r.top < innerHeight * 0.85 && r.bottom > innerHeight * 0.15 }
+function updateDock() {
+  if (!dock) return
+  const show = !dockClosed && heroSec.getBoundingClientRect().bottom < innerHeight * 0.4 && !inView(startSec) &&
+    footer.getBoundingClientRect().top > innerHeight - 40 && !sheet.classList.contains('is-open')
+  if (show && dock.hidden) dock.hidden = false
+  dock.classList.toggle('is-shown', show)
+}
+dock?.querySelector('[data-dock-close]').addEventListener('click', () => {
+  dockClosed = true
+  sessionStorage.setItem('nx-dock', 'closed')
+  updateDock()
+})
+window.addEventListener('scroll', () => requestAnimationFrame(updateDock), { passive: true })
+
+// ---------- Buttons: a light sweep the first time each main button scrolls into view ----------
+const shineIO = new IntersectionObserver((entries) => {
+  for (const e of entries) if (e.isIntersecting) {
+    setTimeout(() => e.target.classList.add('is-shine'), 250)
+    setTimeout(() => e.target.classList.remove('is-shine'), 1400)
+    shineIO.unobserve(e.target)
+  }
+}, { threshold: 0.9 })
+if (!reduced) document.querySelectorAll('.nx-cta').forEach((b) => shineIO.observe(b))
+
+// ---------- Magnetic hover for the main buttons (mouse only) ----------
+if (!reduced && window.matchMedia('(hover: hover) and (pointer: fine)').matches) {
+  document.querySelectorAll('.nx-cta').forEach((b) => {
+    b.addEventListener('pointermove', (e) => {
+      const r = b.getBoundingClientRect()
+      const x = (e.clientX - r.left - r.width / 2) * 0.18
+      const y = (e.clientY - r.top - r.height / 2) * 0.3
+      b.style.transform = `translate(${x}px, ${y}px)`
+    })
+    b.addEventListener('pointerleave', () => { b.style.transform = '' })
+  })
+}
+
 onScroll()
+updateDock()
