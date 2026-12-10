@@ -159,17 +159,17 @@ export default function inspect(section, { reduced }) {
         faces.sort((a, b) => a.d - b.d)
         for (const f of faces) {
           ctx.beginPath(); tracePoly(ctx, [bot[f.i], bot[f.j], top[f.j], top[f.i]])
-          ctx.fillStyle = p.accent ? (f.shade ? '#1d4ed8' : '#2f62f0') : (f.shade ? '#5f6470' : '#878d99')
+          ctx.fillStyle = p.accent ? (f.shade ? '#4e4e4e' : '#616161') : (f.shade ? '#646464' : '#8d8d8d')
           ctx.fill()
         }
         ctx.beginPath(); tracePoly(ctx, top)
         for (const [hx, hy, hr] of p.holes) tracePoly(ctx, circle(hx, hy, hr, 24).map(([x, y]) => proj(x, y, p.z0 + p.h, rot, view)))
-        ctx.fillStyle = p.accent ? '#5b8cff' : '#cfd3da'
+        ctx.fillStyle = p.accent ? '#8a8a8a' : '#d3d3d3'
         ctx.fill('evenodd')
         ctx.strokeStyle = 'rgba(0,0,0,0.25)'; ctx.lineWidth = 0.8; ctx.stroke()
       } else {
         ctx.lineWidth = 0.9
-        ctx.strokeStyle = p.accent ? 'rgba(107,155,255,0.9)' : 'rgba(235,236,240,0.5)'
+        ctx.strokeStyle = p.accent ? 'rgba(152, 152, 152, 0.9)' : 'rgba(235,236,240,0.5)'
         ctx.beginPath(); tracePoly(ctx, top); ctx.stroke()
         for (const [hx, hy, hr] of p.holes) { ctx.beginPath(); tracePoly(ctx, circle(hx, hy, hr, 24).map(([x, y]) => proj(x, y, p.z0 + p.h, rot, view))); ctx.stroke() }
         ctx.strokeStyle = 'rgba(235,236,240,0.16)'
@@ -206,8 +206,8 @@ export default function inspect(section, { reduced }) {
     ctx.restore()
 
     // the scan line itself
-    ctx.fillStyle = 'rgba(107,155,255,0.12)'; ctx.fillRect(0, y - 14, w, 14)
-    ctx.fillStyle = '#6b9bff'; ctx.fillRect(0, y - 1, w, 2)
+    ctx.fillStyle = 'rgba(200, 200, 200, 0.12)'; ctx.fillRect(0, y - 14, w, 14)
+    ctx.fillStyle = '#989898'; ctx.fillRect(0, y - 1, w, 2)
     label.style.transform = `translateY(${Math.round(y - 12)}px)`
     zOut.textContent = ((1 - scan) * PARTS[key].height).toFixed(1)
   }

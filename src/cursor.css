@@ -10,9 +10,9 @@ html.has-cx :is(input:not([type="radio"]):not([type="checkbox"]):not([type="subm
 .cx-dot::before, .cx-dot::after { content: ""; position: absolute; background: #fff; box-shadow: 0 0 0 1px rgba(10, 12, 16, 0.55); }
 .cx-dot::before { width: 13px; height: 1.5px; left: -6.5px; top: -0.75px; }
 .cx-dot::after { width: 1.5px; height: 13px; left: -0.75px; top: -6.5px; }
-.cx-ring { width: 34px; height: 34px; border: 1px solid rgba(122, 167, 255, 0.55); border-radius: 17px; transition: border-color 200ms, background-color 200ms; }
-.cx.is-hot .cx-ring { border-color: rgba(122, 167, 255, 0.95); background: rgba(77, 142, 255, 0.07); }
+.cx-ring { width: 34px; height: 34px; border: 1px solid rgba(200, 200, 200, 0.55); border-radius: 17px; transition: border-color 200ms, background-color 200ms; }
+.cx.is-hot .cx-ring { border-color: rgba(164, 164, 164, 0.95); background: rgba(200, 200, 200, 0.07); }
 .cx.is-hot .cx-dot { opacity: 0; }
-.cx.is-down .cx-ring { background: rgba(77, 142, 255, 0.18); }
-.cx-xy { font: 500 10px/1 ui-monospace, "SF Mono", Menlo, monospace; letter-spacing: 0.02em; color: rgba(154, 161, 173, 0.85); white-space: pre; transition: opacity 200ms; }
+.cx.is-down .cx-ring { background: rgba(200, 200, 200, 0.18); }
+.cx-xy { font: 500 10px/1 ui-monospace, "SF Mono", Menlo, monospace; letter-spacing: 0.02em; color: rgba(160, 160, 160, 0.85); white-space: pre; transition: opacity 200ms; }
 .cx.is-hot .cx-xy { opacity: 0; }

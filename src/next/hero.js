@@ -2,8 +2,8 @@
 // together as you scroll; the pointer tilts it slightly. Reduced motion: still assembles on scroll, no idle sway.
 import { makePart, render, camera, fitCanvas, gearR, lobeR, smoothstep } from './rings.js'
 
-const BLUE_FILL = '#dfe7ff'
-const BLUE_EDGE = 'rgba(47, 107, 255, 0.85)'
+const BLUE_FILL = '#e7e7e7'
+const BLUE_EDGE = 'rgba(105, 105, 105, 0.85)'
 
 export default function hero(section, { reduced }) {
   const canvas = section.querySelector('canvas')

@@ -89,15 +89,15 @@ precision mediump float;
 varying vec3 vN; varying float vY;
 uniform float uCut; uniform float uLayers; uniform float uGhost;
 void main() {
-  if (uGhost > 0.5) { if (vY <= uCut) discard; gl_FragColor = vec4(0.55, 0.65, 0.9, 0.07); return; }
+  if (uGhost > 0.5) { if (vY <= uCut) discard; gl_FragColor = vec4(0.8, 0.8, 0.8, 0.07); return; }
   if (vY > uCut) discard;
   vec3 n = normalize(vN);
   float diff = max(dot(n, normalize(vec3(0.4, 0.8, 0.6))), 0.0) * 0.75 + max(dot(n, normalize(vec3(-0.6, 0.2, -0.4))), 0.0) * 0.2;
-  vec3 base = vec3(0.82, 0.84, 0.88) * (0.28 + diff);
+  vec3 base = vec3(0.85, 0.85, 0.85) * (0.28 + diff);
   float l = fract(vY * uLayers);
   base *= 0.9 + 0.1 * smoothstep(0.0, 0.25, l) * smoothstep(1.0, 0.75, l);
   float band = smoothstep(uCut - 0.012, uCut, vY);
-  gl_FragColor = vec4(mix(base, vec3(0.42, 0.61, 1.0), band), 1.0);
+  gl_FragColor = vec4(mix(base, vec3(1.0, 1.0, 1.0), band), 1.0);
 }`
 
 const mat4mul = (a, b) => { const o = new Float32Array(16); for (let i = 0; i < 4; i++) for (let j = 0; j < 4; j++) { let s = 0; for (let k = 0; k < 4; k++) s += a[k * 4 + j] * b[i * 4 + k]; o[i * 4 + j] = s } return o }
