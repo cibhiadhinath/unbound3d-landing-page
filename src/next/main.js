@@ -25,10 +25,11 @@ const scenes = [...document.querySelectorAll('[data-scene]')].map((el) => {
 // Nothing is pinned: the page scrolls freely. The hero scrubs with the first part of the scroll;
 // every other story scene plays on its own once it is properly on screen (top above 55% of the
 // viewport), at its own pace, and resets when it drops back below the screen so it replays.
+// These play under Reduce Motion too (calm mode): they are short, gentle and happen once.
 // Uses the large-viewport height, so the iPhone address bar showing/hiding doesn't jolt it.
 const vh = () => document.documentElement.clientHeight
 const PLAY_MS = { speed: 2800, lynx: 2600, place: 2200, clients: 4200 }
-const heroProgress = () => Math.min(1, Math.max(0, window.scrollY / (vh() * (window.innerWidth >= 1000 ? 0.32 : 0.55))))
+const heroProgress = () => Math.min(1, Math.max(0, window.scrollY / (vh() * (window.innerWidth >= 1000 ? 0.32 : 0.7))))
 const ease = (t) => 1 - Math.pow(1 - t, 3)
 
 function checkPlays() {
@@ -37,8 +38,7 @@ function checkPlays() {
     const r = s.el.getBoundingClientRect()
     if (!s.started && r.top < vh() * 0.55 && r.bottom > vh() * 0.35) {
       s.started = performance.now()
-      if (reduced) s.api.progress(1)
-      else kick()
+      kick()
     } else if (s.started && r.top > vh() * 0.97) {
       s.started = 0
       s.done = false
@@ -86,7 +86,7 @@ const loop = (now) => {
   let any = false
   for (const s of scenes) {
     if (s.visible && s.api.frame) { s.api.frame(now, dt); any = true }
-    if (s.started && !s.done && !reduced) {
+    if (s.started && !s.done) {
       const t = Math.min(1, (now - s.started) / (PLAY_MS[s.el.dataset.scene] || 2600))
       s.api.progress(ease(t))
       s.done = t >= 1
