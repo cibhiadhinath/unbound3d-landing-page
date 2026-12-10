@@ -937,3 +937,33 @@ video { filter: grayscale(1); }
 
 /* soft light pools: neutral, fainter */
 .nx-hero::before, .nx-lynx .nx-sticky::before, .nx-film-scene::before, .nx-upload::before, .nx-start::before { opacity: 0.45; filter: blur(40px) grayscale(1); }
+
+/* ==========================================================================
+   Phones: no button rows in the hero and no sticky quote bar; one floating
+   WhatsApp button instead (the header keeps a small "Get a quote").
+   ========================================================================== */
+.nx-fab { display: none; }
+@media (max-width: 767px) {
+  .nx-hero .nx-actions, .nx-dock { display: none !important; }
+  .nx-fab {
+    position: fixed;
+    right: calc(16px + env(safe-area-inset-right));
+    bottom: calc(16px + env(safe-area-inset-bottom));
+    z-index: 150;
+    display: grid;
+    place-items: center;
+    width: 56px;
+    height: 56px;
+    border-radius: 50%;
+    background: #f2f2f2;
+    color: #111111;
+    box-shadow: 0 1px 2px rgba(0, 0, 0, 0.4), 0 12px 28px -8px rgba(0, 0, 0, 0.7);
+    transition: transform 200ms var(--ease), opacity 200ms var(--ease);
+  }
+  .nx-fab svg { width: 28px; height: 28px; }
+  .nx-fab:active { transform: scale(0.94); }
+  .nx-fab:focus-visible { outline: 2px solid #ffffff; outline-offset: 3px; }
+  body:has(.nx-sheet.is-open) .nx-fab { opacity: 0; pointer-events: none; }
+}
+
+.nx-bar.is-dark .nx-brand img { filter: invert(1) !important; }

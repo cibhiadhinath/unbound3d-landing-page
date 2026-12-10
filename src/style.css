@@ -1708,3 +1708,29 @@ a:not(.btn) { text-decoration-color: rgba(255, 255, 255, 0.35); }
 .site-nav a[aria-current="page"]:not(.nav-cta) { text-decoration: underline; text-underline-offset: 6px; text-decoration-thickness: 1px; }
 img { filter: grayscale(1) !important; }
 .brand-mark { filter: none !important; }
+
+/* Phones: no button rows in page heroes and no bottom bar; one floating WhatsApp button */
+.wa-fab { display: none; }
+@media (max-width: 767px) {
+  .page-hero .btn-row:not(:has([data-copy])), .product-hero .btn-row, .mobile-cta { display: none !important; }
+  .wa-fab {
+    position: fixed;
+    right: calc(16px + env(safe-area-inset-right));
+    bottom: calc(16px + env(safe-area-inset-bottom));
+    z-index: 95;
+    display: grid;
+    place-items: center;
+    width: 56px;
+    height: 56px;
+    border-radius: 50%;
+    background: #f2f2f2;
+    color: #111111;
+    box-shadow: 0 1px 2px rgba(0, 0, 0, 0.4), 0 12px 28px -8px rgba(0, 0, 0, 0.7);
+    transition: transform 200ms var(--ease-out), opacity 200ms var(--ease-out);
+  }
+  .wa-fab svg { width: 28px; height: 28px; }
+  .wa-fab:active { transform: scale(0.94); }
+  .wa-fab:focus-visible { outline: 2px solid #ffffff; outline-offset: 3px; }
+  body:has(.nav-toggle[aria-expanded="true"]) .wa-fab { opacity: 0; pointer-events: none; }
+}
+@media (max-width: 767px) { body:has(input:focus, textarea:focus, select:focus) .wa-fab { opacity: 0; pointer-events: none; } }
