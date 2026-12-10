@@ -1663,3 +1663,9 @@ body {
   box-shadow: 0 -30px 60px -40px rgba(0, 0, 0, 0.6);
 }
 .careers-mail { color: var(--blue); }
+
+/* Phones: compact buttons that size to their label, side by side where they fit */
+@media (max-width: 599px) {
+  .btn-row > .btn { flex: 0 0 auto; }
+  .btn-lg, .hero .btn-lg { min-height: 44px; padding: 0 1rem; font-size: 0.94rem; border-radius: 10px; }
+}

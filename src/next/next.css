@@ -880,3 +880,12 @@ html { overflow-x: clip; }
 @media (max-width: 999px) and (max-height: 740px) {
   .nx-clients .nx-sticky { padding: 48px 0; }
 }
+
+/* Phones: compact buttons that size to their label, side by side where they fit */
+@media (max-width: 599px) {
+  .nx-btn--lg { min-height: 44px; padding: 0 14px; font-size: 0.9rem; border-radius: 10px; gap: 8px; }
+  .nx-actions .nx-btn--lg { flex: 0 0 auto; }
+  .nx-actions .nx-cta { justify-content: center; }
+  .nx-btn-ic { width: 16px; height: 16px; }
+  .nx-cta::after { width: 16px; height: 16px; }
+}
