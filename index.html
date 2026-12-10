@@ -83,6 +83,7 @@
 </head>
 
 <body class="nx">
+    <svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="nx-wa" viewBox="0 0 24 24"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.4.8 3.2.6a2.8 2.8 0 0 0 1.8-1.3 2.3 2.3 0 0 0 .2-1.3c-.1-.1-.3-.2-.5-.3Z"/></symbol></svg>
     <a class="nx-skip" href="#main">Skip to content</a>
 
     <!-- ═══ Top bar with a print-progress line ═══ -->
@@ -91,7 +92,7 @@
             <img src="/brand/mark-dark.png" alt="" width="22" height="22">
             <span>Unbound3D</span>
         </a>
-        <p class="nx-layer" aria-hidden="true"><span data-layer-num>L01</span> <span data-layer-name>Assembly</span></p>
+        <p class="nx-layer" aria-hidden="true"><span data-layer-num>L01</span> <span data-layer-name>Print</span></p>
         <nav class="nx-links" aria-label="Sections">
             <a href="#quote" data-section="quote">Quote</a>
             <a href="#inspect" data-section="inspect">Inspect</a>
@@ -120,8 +121,8 @@
     </header>
 
     <main id="main">
-        <!-- L01 · Assembly -->
-        <section class="nx-pin nx-scene nx-light nx-hero" id="top" data-scene="hero" data-layer="L01 Assembly" style="--len: 180vh">
+        <!-- L01 · Print -->
+        <section class="nx-scene nx-light nx-hero" id="top" data-scene="hero" data-layer="L01 Print">
             <div class="nx-sticky">
                 <div class="nx-hero-copy">
                     <p class="nx-mono nx-hero-kicker">Made in Bengaluru, ISO 9001:2015 certified</p>
@@ -129,18 +130,23 @@
                     <p class="nx-sub">Engineering-led manufacturing of high-performance parts for drone, defence, robotics and EV teams.</p>
                     <div class="nx-actions">
                         <a href="#start" class="nx-btn nx-btn--accent nx-btn--lg nx-cta">Start a quote</a>
-                        <a href="https://wa.me/917558150570" class="nx-btn nx-btn--ghost nx-btn--lg" rel="noopener">Talk to an engineer</a>
+                        <a href="https://wa.me/917558150570" class="nx-btn nx-btn--ghost nx-btn--lg" rel="noopener"><svg class="nx-btn-ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#nx-wa"/></svg>Talk to an engineer</a>
                     </div>
                 </div>
-                <div class="nx-hero-stage">
+                <figure class="nx-hero-stage">
                     <canvas class="nx-canvas nx-hero-canvas" aria-hidden="true"></canvas>
-                    <p class="nx-mono nx-hero-state" aria-hidden="true"><b data-hero-step>01</b>/03 <span data-hero-label>Exploded view</span></p>
-                </div>
+                    <figcaption class="nx-mono nx-hero-read" aria-hidden="true">
+                        <span><i>Layer</i> <b data-r-layer>01/36</b></span>
+                        <span><i>Z</i> <b data-r-z>0.30</b></span>
+                        <span><i>X</i> <b data-r-x>0.00</b></span>
+                        <span><i>Y</i> <b data-r-y>0.00</b></span>
+                    </figcaption>
+                </figure>
             </div>
         </section>
 
         <!-- L02 · Quote -->
-        <section class="nx-pin nx-scene nx-light nx-quote" id="quote" data-scene="speed" data-layer="L02 Quote" style="--len: 190vh">
+        <section class="nx-scene nx-light nx-quote" data-scrub id="quote" data-scene="speed" data-layer="L02 Quote">
             <div class="nx-sticky">
                 <div class="nx-wrap nx-quote-inner">
                     <p class="nx-mono nx-tag"><span class="nx-tag-n">02</span>Quote</p>
@@ -223,7 +229,7 @@
         </section>
 
         <!-- L04 · Lynx 350 -->
-        <section class="nx-pin nx-scene nx-navy nx-lynx" id="lynx" data-scene="lynx" data-layer="L04 Lynx 350" style="--len: 230vh">
+        <section class="nx-scene nx-navy nx-lynx" data-scrub id="lynx" data-scene="lynx" data-layer="L04 Lynx 350">
             <div class="nx-sticky">
                 <div class="nx-wrap nx-lynx-head">
                     <p class="nx-mono nx-tag"><span class="nx-tag-n">04</span>Lynx 350</p>
@@ -273,7 +279,7 @@
         </section>
 
         <!-- L06 · Credentials -->
-        <section class="nx-pin nx-scene nx-light nx-trust" id="trust" data-scene="place" data-layer="L06 Credentials" style="--len: 170vh">
+        <section class="nx-scene nx-light nx-trust" data-scrub id="trust" data-scene="place" data-layer="L06 Credentials">
             <div class="nx-sticky">
                 <div class="nx-wrap nx-trust-grid">
                     <div>
@@ -300,7 +306,7 @@
         </section>
 
         <!-- L07 · Customers -->
-        <section class="nx-pin nx-scene nx-light nx-clients" id="customers" data-scene="clients" data-layer="L07 Customers" style="--len: 290vh">
+        <section class="nx-scene nx-light nx-clients" data-scrub id="customers" data-scene="clients" data-layer="L07 Customers">
             <div class="nx-sticky">
                 <div class="nx-wrap nx-clients-inner">
                     <div class="nx-clients-head">
@@ -378,7 +384,7 @@
                 <h2 class="nx-display nx-display--md">Ready when your design is.</h2>
                 <div class="nx-actions">
                     <a href="https://hanzof.com" class="nx-btn nx-btn--light nx-btn--lg nx-cta" rel="noopener">Get a quote</a>
-                    <a href="https://wa.me/917558150570" class="nx-btn nx-btn--ghost nx-btn--lg" rel="noopener">WhatsApp an engineer</a>
+                    <a href="https://wa.me/917558150570" class="nx-btn nx-btn--ghost nx-btn--lg" rel="noopener"><svg class="nx-btn-ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#nx-wa"/></svg>WhatsApp an engineer</a>
                 </div>
             </div>
             <div class="nx-footer-grid">

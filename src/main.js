@@ -82,3 +82,5 @@ document.querySelectorAll('[data-copy]').forEach((btn) => {
     setTimeout(() => { btn.textContent = label }, 2000)
   })
 })
+
+import('./cursor.js').then((m) => m.default())

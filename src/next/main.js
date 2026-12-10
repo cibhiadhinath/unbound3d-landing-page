@@ -19,32 +19,39 @@ const factories = { hero, inspect, speed, start, lynx, fleet, place, clients, up
 // Each scene module: (section, { reduced }) → { progress?(p), frame?(t, dt), resize?() }
 const scenes = [...document.querySelectorAll('[data-scene]')].map((el) => {
   const api = factories[el.dataset.scene]?.(el, { reduced }) || {}
-  return { el, api, visible: false, pinned: el.classList.contains('nx-pin') }
+  return { el, api, visible: false, scrub: el.hasAttribute('data-scrub') }
 })
 
-// Progress of a pinned section: 0 when its sticky stage reaches the top, 1 when it is about to leave
+// Nothing is pinned: the page scrolls freely. A scrubbed section plays as it comes up the screen,
+// 0 when its top enters at the bottom, 1 when its top is a tenth of the way down.
+// Uses the large-viewport height, so the iPhone address bar showing/hiding doesn't jolt it.
+const vh = () => document.documentElement.clientHeight
 const progressOf = (el) => {
-  const r = el.getBoundingClientRect()
-  const travel = el.offsetHeight - window.innerHeight
-  return travel <= 0 ? 1 : Math.min(1, Math.max(0, -r.top / travel))
+  const top = el.getBoundingClientRect().top
+  return Math.min(1, Math.max(0, (vh() - top) / (vh() * 0.9)))
 }
 
 let ticking = false
 const onScroll = () => {
   ticking = false
   for (const s of scenes) {
-    if (s.visible && s.api.progress) s.api.progress(s.pinned ? progressOf(s.el) : 1)
+    if (s.visible && s.api.progress) s.api.progress(s.scrub ? progressOf(s.el) : 1)
   }
   updateBar()
 }
 window.addEventListener('scroll', () => { if (!ticking) { ticking = true; requestAnimationFrame(onScroll) } }, { passive: true })
-window.addEventListener('resize', () => { scenes.forEach((s) => s.api.resize?.()); onScroll() })
+// iPhone fires resize whenever the address bar slides; only a real width change re-lays scenes
+let lastW = window.innerWidth
+window.addEventListener('resize', () => {
+  if (window.innerWidth !== lastW) { lastW = window.innerWidth; scenes.forEach((s) => s.api.resize?.()) }
+  onScroll()
+})
 
 const io = new IntersectionObserver((entries) => {
   for (const e of entries) {
     const s = scenes.find((x) => x.el === e.target)
     s.visible = e.isIntersecting
-    if (s.visible) { s.api.progress?.(s.pinned ? progressOf(s.el) : 1); kick() }
+    if (s.visible) { s.api.progress?.(s.scrub ? progressOf(s.el) : 1); kick() }
   }
 }, { rootMargin: '10% 0px' })
 scenes.forEach((s) => io.observe(s.el))
@@ -102,7 +109,7 @@ document.addEventListener('keydown', (e) => {
 })
 
 // ---------- Section links: land in the middle of the section, not on its top edge ----------
-// Pinned scenes stop where most of the scene has played; others are centred in the viewport.
+// The section is centred in the viewport (tall ones show their middle).
 document.addEventListener('click', (e) => {
   const a = e.target.closest('a[href^="#"]')
   if (!a || e.metaKey || e.ctrlKey || e.shiftKey) return
@@ -112,16 +119,14 @@ document.addEventListener('click', (e) => {
   e.preventDefault()
   const top = el.getBoundingClientRect().top + window.scrollY
   const vh = window.innerHeight
-  const y = el.classList.contains('nx-pin')
-    ? top + (el.offsetHeight - vh) * 0.6
-    : top + Math.max(0, (el.offsetHeight - vh) / 2) - Math.max(0, (vh - el.offsetHeight) / 2)
+  const y = top + Math.max(0, (el.offsetHeight - vh) / 2) - Math.max(0, (vh - el.offsetHeight) / 2)
   window.scrollTo({ top: Math.max(0, y), behavior: reduced ? 'auto' : 'smooth' })
   history.replaceState(null, '', `#${id}`)
 })
 
 // ---------- Entry animations: content that isn't scroll-pinned rises in as it arrives ----------
 const risers = document.querySelectorAll(
-  '.nx-scene:not(.nx-pin) .nx-tag, .nx-scene:not(.nx-pin) .nx-display, .nx-scene:not(.nx-pin) .nx-sub, .nx-scene:not(.nx-pin) .nx-actions, .nx-scene:not(.nx-pin) .nx-tabs, .nx-film, .nx-viewer, .nx-footer-top, .nx-footer-grid > *'
+  '.nx-scene:not([data-scrub]):not(.nx-hero) .nx-tag, .nx-scene:not([data-scrub]):not(.nx-hero) .nx-display, .nx-scene:not([data-scrub]):not(.nx-hero) .nx-sub, .nx-scene:not([data-scrub]):not(.nx-hero) .nx-actions, .nx-scene:not([data-scrub]) .nx-tabs, .nx-film, .nx-viewer, .nx-footer-top, .nx-footer-grid > *'
 )
 const riseIO = new IntersectionObserver((entries) => {
   for (const e of entries) if (e.isIntersecting) { e.target.classList.add('is-in'); riseIO.unobserve(e.target) }
@@ -153,28 +158,7 @@ dock?.querySelector('[data-dock-close]').addEventListener('click', () => {
 })
 window.addEventListener('scroll', () => requestAnimationFrame(updateDock), { passive: true })
 
-// ---------- Buttons: a light sweep the first time each main button scrolls into view ----------
-const shineIO = new IntersectionObserver((entries) => {
-  for (const e of entries) if (e.isIntersecting) {
-    setTimeout(() => e.target.classList.add('is-shine'), 250)
-    setTimeout(() => e.target.classList.remove('is-shine'), 1400)
-    shineIO.unobserve(e.target)
-  }
-}, { threshold: 0.9 })
-if (!reduced) document.querySelectorAll('.nx-cta').forEach((b) => shineIO.observe(b))
-
-// ---------- Magnetic hover for the main buttons (mouse only) ----------
-if (!reduced && window.matchMedia('(hover: hover) and (pointer: fine)').matches) {
-  document.querySelectorAll('.nx-cta').forEach((b) => {
-    b.addEventListener('pointermove', (e) => {
-      const r = b.getBoundingClientRect()
-      const x = (e.clientX - r.left - r.width / 2) * 0.18
-      const y = (e.clientY - r.top - r.height / 2) * 0.3
-      b.style.transform = `translate(${x}px, ${y}px)`
-    })
-    b.addEventListener('pointerleave', () => { b.style.transform = '' })
-  })
-}
+import('../cursor.js').then((m) => m.default())
 
 onScroll()
 updateDock()
