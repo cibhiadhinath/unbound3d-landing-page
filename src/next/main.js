@@ -47,6 +47,24 @@ function checkPlays() {
   }
 }
 
+// Phones: a section fades away as the next one takes over the screen, so only one is in view.
+// Driven by where the section's bottom edge sits: fully there until it climbs past 60% of the
+// screen, gone by the time it reaches 25%.
+const sections = [...document.querySelectorAll('main > section, .nx-scene')].filter((el, i, a) => a.indexOf(el) === i)
+function fadeOut() {
+  const phone = window.innerWidth < 1000
+  const h = vh()
+  for (const el of sections) {
+    let o = 1
+    if (phone) {
+      const b = el.getBoundingClientRect().bottom
+      o = Math.min(1, Math.max(0, (b - h * 0.25) / (h * 0.35)))
+    }
+    const v = o >= 1 ? '' : o.toFixed(3)
+    if (el.style.opacity !== v) el.style.opacity = v
+  }
+}
+
 let ticking = false
 const onScroll = () => {
   ticking = false
@@ -54,6 +72,7 @@ const onScroll = () => {
     if (s.visible && s.api.progress && (!s.scrub || s.el.dataset.scrub === 'top')) s.api.progress(s.scrub ? heroProgress() : 1)
   }
   checkPlays()
+  fadeOut()
   updateBar()
 }
 window.addEventListener('scroll', () => { if (!ticking) { ticking = true; requestAnimationFrame(onScroll) } }, { passive: true })
